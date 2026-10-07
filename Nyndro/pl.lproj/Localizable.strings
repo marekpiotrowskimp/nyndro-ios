@@ -20,12 +20,12 @@
 // MARK: - Onboarding
 "onboarding.welcome.title" = "Witaj w Nyndro";
 "onboarding.welcome.subtitle" = "Twój uważny towarzysz praktyki buddyjskiej";
-"onboarding.progress.title" = "Śledź swój postęp";
-"onboarding.progress.subtitle" = "Śledź swój postęp w realizacji tradycyjnych celów praktyki";
-"onboarding.counter.title" = "Proste liczenie";
-"onboarding.counter.subtitle" = "Po prostu dotknij ekranu, aby liczyć swoje powtórzenia";
-"onboarding.prediction.title" = "Inteligentne prognozy";
-"onboarding.prediction.subtitle" = "Dowiedz się, kiedy ukończysz swoje cele na podstawie wzorców praktyki";
+"onboarding.progress.title" = "Twoja praktyka dojrzewa";
+"onboarding.progress.subtitle" = "Od pierwszego pokłonu do 111 111 – zobacz, jak Twoja praktyka rozkwita niczym lotos";
+"onboarding.counter.title" = "Liczenie jak na mali";
+"onboarding.counter.subtitle" = "Dotknij ekranu w dowolnym miejscu – każde dotknięcie to koralik mali";
+"onboarding.prediction.title" = "Praktyka we własnym rytmie";
+"onboarding.prediction.subtitle" = "Zobacz, kiedy możesz dopełnić praktykę, idąc własnym tempem";
 "onboarding.reminders.title" = "Uważne przypomnienia";
 "onboarding.reminders.subtitle" = "Ustaw delikatne przypomnienia, aby utrzymać codzienną praktykę";
 "onboarding.next" = "Dalej";
@@ -158,7 +158,7 @@
 "reminder.repeat.monthly" = "Co miesiąc";
 
 // MARK: - Milestone
-"milestone.personal_best.title" = "Rekord osobisty!";
+"milestone.personal_best.title" = "Twój najbardziej oddany dzień";
 
 // MARK: - Date
 "date.today" = "Dzisiaj";
@@ -209,14 +209,23 @@
 "statistics.last_30_days" = "Ostatnie 30 dni";
 
 // MARK: - Milestones
-"milestone.personal_best" = "Rekord osobisty!";
-"milestone.streak_7" = "Seria 7 dni!";
-"milestone.streak_21" = "Seria 21 dni!";
-"milestone.streak_30" = "Seria 30 dni!";
-"milestone.streak_100" = "Seria 100 dni!";
-"milestone.streak_365" = "Seria 365 dni!";
-"milestone.progress_25" = "25% ukończono!";
-"milestone.progress_50" = "Połowa za Tobą!";
-"milestone.progress_75" = "75% ukończono!";
-"milestone.progress_90" = "Prawie na mecie!";
-"milestone.completed" = "Praktyka ukończona!";
+"milestone.personal_best" = "Twój najbardziej oddany dzień";
+"milestone.streak_7" = "7 dni nieprzerwanej praktyki";
+"milestone.streak_21" = "21 dni nieprzerwanej praktyki";
+"milestone.streak_30" = "30 dni nieprzerwanej praktyki";
+"milestone.streak_100" = "100 dni nieprzerwanej praktyki";
+"milestone.streak_365" = "Pełny rok praktyki";
+"milestone.progress_25" = "Ćwierć drogi";
+"milestone.progress_50" = "Połowa drogi";
+"milestone.progress_75" = "Trzy czwarte drogi";
+"milestone.progress_90" = "Cel jest blisko";
+"milestone.completed" = "Praktyka dopełniona";
+
+// MARK: - Practice Spirit (dedication, Dharma quotes)
+"milestone.days" = "%@ dni";
+"milestone.dedication" = "Niech ta zasługa przyniesie pożytek wszystkim istotom.";
+"counter.malas" = "Ukończone male: %@";
+"counter.dedication.title" = "Dedykacja zasługi";
+"counter.dedication.text" = "Niech dobro, które powstało dzięki tej praktyce, przyniesie pożytek wszystkim istotom i stanie się przyczyną ich oświecenia.";
+"counter.dedication.confirm" = "Niech tak będzie";
+"empty.dharma_quote" = "„Kropla po kropli napełnia się dzban wody. Tak i mądry, gromadząc dobro po trochu, napełnia się nim.” — Dhammapada 122";

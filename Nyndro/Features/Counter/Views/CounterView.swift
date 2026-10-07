@@ -21,6 +21,13 @@ struct CounterView: View {
     @State private var tapIncrement: Int = 1
     @State private var showingIncrementPicker = false
     @State private var currentMilestone: MilestoneAchievement?
+    @State private var showingDedication = false
+    
+    /// Beads on a traditional mala
+    private let malaBeadCount = 108
+    
+    /// Calm, warm off-white used for text on the dark counter background
+    private let textColor = Color(hex: "#F3ECDF")
     
     private var userSettings: UserSettings {
         settings.first ?? UserSettings.default
@@ -29,9 +36,10 @@ struct CounterView: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack {
-                // Background - tappable area
-                practice.color
+                // Background - dark and calm, lit softly by the practice color
+                background
                     .ignoresSafeArea()
+                    .contentShape(Rectangle())
                     .onTapGesture {
                         incrementCounter()
                     }
@@ -57,6 +65,14 @@ struct CounterView: View {
                     MilestoneAlertView(achievement: milestone) {
                         currentMilestone = nil
                     }
+                }
+                
+                // Dedication of merit after saving the session
+                if showingDedication {
+                    DedicationView(color: practice.color, count: sessionCount) {
+                        dismiss()
+                    }
+                    .transition(.opacity)
                 }
             }
         }
@@ -94,6 +110,21 @@ struct CounterView: View {
         }
     }
     
+    // MARK: - Background
+    
+    private var background: some View {
+        ZStack {
+            Color(hex: "#14111A")
+            
+            RadialGradient(
+                colors: [practice.color.opacity(0.35), practice.color.opacity(0)],
+                center: .center,
+                startRadius: 0,
+                endRadius: 420
+            )
+        }
+    }
+    
     // MARK: - Header
     
     private var header: some View {
@@ -102,7 +133,7 @@ struct CounterView: View {
             Button(action: { handleExit() }) {
                 Image(systemName: "xmark.circle.fill")
                     .font(.system(size: 32))
-                    .foregroundColor(.white.opacity(0.8))
+                    .foregroundColor(textColor.opacity(0.6))
             }
             
             Spacer()
@@ -110,21 +141,21 @@ struct CounterView: View {
             // Practice name
             VStack(spacing: Spacing.xxs) {
                 Text(practice.name)
-                    .font(Typography.headline)
-                    .foregroundColor(.white)
+                    .font(Typography.title3)
+                    .foregroundColor(textColor)
                 
                 Text(String(format: L10n.Counter.sessionCount, "\(sessionCount)"))
                     .font(Typography.caption)
-                    .foregroundColor(.white.opacity(0.8))
+                    .foregroundColor(textColor.opacity(0.6))
             }
             
             Spacer()
             
             // Settings button
             Button(action: { showingIncrementPicker = true }) {
-                Image(systemName: "gearshape.fill")
-                    .font(.system(size: 24))
-                    .foregroundColor(.white.opacity(0.8))
+                Image(systemName: "slider.horizontal.3")
+                    .font(.system(size: 22))
+                    .foregroundColor(textColor.opacity(0.6))
             }
         }
         .padding(.top, Spacing.md)
@@ -132,40 +163,72 @@ struct CounterView: View {
     
     // MARK: - Counter Display
     
+    /// Beads lit on the mala ring: the position within the current round of 108
+    private var litBeads: Int {
+        guard sessionCount > 0 else { return 0 }
+        let remainder = sessionCount % malaBeadCount
+        return remainder == 0 ? malaBeadCount : remainder
+    }
+    
+    private var completedMalas: Int {
+        sessionCount / malaBeadCount
+    }
+    
     private var counterDisplay: some View {
-        VStack(spacing: Spacing.lg) {
-            // Total progress
-            Text(practice.progress.formatted())
-                .font(.system(size: 72, weight: .bold, design: .rounded))
-                .foregroundColor(.white)
-                .contentTransition(.numericText())
-                .animation(.spring(response: 0.3), value: practice.progress)
+        VStack(spacing: Spacing.xl) {
+            ZStack {
+                MalaRing(
+                    beadCount: malaBeadCount,
+                    litBeads: litBeads,
+                    color: practice.color,
+                    emptyColor: textColor.opacity(0.15)
+                )
+                .frame(width: 280, height: 280)
+                .animation(.easeOut(duration: 0.25), value: litBeads)
+                
+                VStack(spacing: Spacing.xs) {
+                    // Total progress
+                    Text(practice.progress.formatted())
+                        .font(.system(size: 52, weight: .light, design: .serif))
+                        .foregroundColor(textColor)
+                        .minimumScaleFactor(0.6)
+                        .lineLimit(1)
+                        .contentTransition(.numericText())
+                        .animation(.spring(response: 0.3), value: practice.progress)
+                    
+                    Text("/ \(practice.maxRepetition.formatted())")
+                        .font(Typography.callout)
+                        .foregroundColor(textColor.opacity(0.6))
+                    
+                    if completedMalas > 0 {
+                        Text(String(format: L10n.Counter.malas, completedMalas.formatted()))
+                            .font(Typography.caption)
+                            .foregroundColor(practice.color)
+                            .padding(.top, Spacing.xxs)
+                    }
+                }
+                .frame(width: 200)
+            }
             
-            // Progress indicator
-            Text(practice.formattedProgress)
-                .font(Typography.title3)
-                .foregroundColor(.white.opacity(0.8))
-            
-            // Progress bar
+            // Overall progress
             GeometryReader { geometry in
                 ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 4)
-                        .fill(.white.opacity(0.3))
+                    Capsule()
+                        .fill(textColor.opacity(0.12))
                     
-                    RoundedRectangle(cornerRadius: 4)
-                        .fill(.white)
+                    Capsule()
+                        .fill(practice.color)
                         .frame(width: geometry.size.width * practice.progressPercentage)
                         .animation(.spring(response: 0.3), value: practice.progressPercentage)
                 }
             }
-            .frame(height: 8)
-            .padding(.horizontal, Spacing.xl)
+            .frame(height: 4)
+            .padding(.horizontal, Spacing.huge)
             
             // Tap instruction
             Text(L10n.Counter.tapAnywhere)
                 .font(Typography.caption)
-                .foregroundColor(.white.opacity(0.6))
-                .padding(.top, Spacing.md)
+                .foregroundColor(textColor.opacity(0.45))
         }
     }
     
@@ -176,7 +239,8 @@ struct CounterView: View {
             // Subtract button
             CounterControlButton(
                 icon: "minus",
-                label: "-\(tapIncrement)"
+                label: "-\(tapIncrement)",
+                tint: textColor
             ) {
                 decrementCounter()
             }
@@ -184,19 +248,20 @@ struct CounterView: View {
             // Center - shows current increment
             VStack(spacing: Spacing.xxs) {
                 Text("+\(tapIncrement)")
-                    .font(Typography.largeTitle)
-                    .foregroundColor(.white)
+                    .font(.system(size: 34, weight: .light, design: .serif))
+                    .foregroundColor(textColor)
                 
                 Text(L10n.Counter.perTap)
                     .font(Typography.caption)
-                    .foregroundColor(.white.opacity(0.6))
+                    .foregroundColor(textColor.opacity(0.5))
             }
             .frame(minWidth: 100)
             
             // Quick increment buttons
             CounterControlButton(
                 icon: "plus",
-                label: "+\(tapIncrement)"
+                label: "+\(tapIncrement)",
+                tint: textColor
             ) {
                 incrementCounter()
             }
@@ -250,7 +315,13 @@ struct CounterView: View {
         practice.history.append(entry)
         try? modelContext.save()
         
-        dismiss()
+        // Close the session by dedicating its merit
+        if userSettings.counterSound != .none {
+            SoundService.shared.play(sound: .singingBowl)
+        }
+        withAnimation(.easeInOut(duration: 0.4)) {
+            showingDedication = true
+        }
     }
     
     private func checkMilestone(previousProgress: Int) {
@@ -319,21 +390,116 @@ struct CounterView: View {
 struct CounterControlButton: View {
     let icon: String
     let label: String
+    var tint: Color = .white
     let action: () -> Void
     
     var body: some View {
         Button(action: action) {
             VStack(spacing: Spacing.xs) {
                 Image(systemName: icon)
-                    .font(.system(size: 24))
+                    .font(.system(size: 22, weight: .light))
                 
                 Text(label)
                     .font(Typography.caption)
             }
-            .foregroundColor(.white)
+            .foregroundColor(tint.opacity(0.85))
             .frame(width: 70, height: 70)
-            .background(.white.opacity(0.2))
-            .cornerRadius(Spacing.cardRadius)
+            .background(Circle().fill(tint.opacity(0.08)))
+            .overlay(Circle().strokeBorder(tint.opacity(0.2), lineWidth: 1))
+        }
+    }
+}
+
+// MARK: - Mala Ring
+
+/// A ring of beads with a larger guru bead at the top. Beads light up as the session progresses.
+struct MalaRing: View {
+    let beadCount: Int
+    let litBeads: Int
+    let color: Color
+    let emptyColor: Color
+    
+    private let guruBeadColor = Color(hex: "#C9A25A")
+    
+    var body: some View {
+        Canvas { context, size in
+            draw(in: &context, size: size)
+        }
+    }
+    
+    private func draw(in context: inout GraphicsContext, size: CGSize) {
+        let radius: CGFloat = min(size.width, size.height) / 2 - 8
+        let center = CGPoint(x: size.width / 2, y: size.height / 2)
+        let spacing: CGFloat = .pi * radius / CGFloat(beadCount)
+        let beadRadius: CGFloat = min(3.4, spacing * 0.8)
+        
+        // Thread
+        let threadRect = CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2)
+        context.stroke(Path(ellipseIn: threadRect), with: .color(emptyColor), lineWidth: 0.5)
+        
+        for index in 0..<beadCount {
+            // Start just right of the guru bead and go clockwise
+            let fraction: Double = Double(index + 1) / Double(beadCount + 1)
+            let angle: Double = -Double.pi / 2 + fraction * 2 * Double.pi
+            let x: CGFloat = center.x + radius * CGFloat(cos(angle))
+            let y: CGFloat = center.y + radius * CGFloat(sin(angle))
+            let rect = CGRect(x: x - beadRadius, y: y - beadRadius, width: beadRadius * 2, height: beadRadius * 2)
+            let fill: Color = index < litBeads ? color : emptyColor
+            context.fill(Path(ellipseIn: rect), with: .color(fill))
+        }
+        
+        // Guru bead
+        let guruRadius: CGFloat = beadRadius * 2
+        let guruRect = CGRect(x: center.x - guruRadius, y: center.y - radius - guruRadius, width: guruRadius * 2, height: guruRadius * 2)
+        let guruFill: Color = litBeads >= beadCount ? color : guruBeadColor
+        context.fill(Path(ellipseIn: guruRect), with: .color(guruFill))
+    }
+}
+
+// MARK: - Dedication
+
+/// Shown after saving a session: the traditional dedication of merit for the benefit of all beings
+struct DedicationView: View {
+    let color: Color
+    let count: Int
+    let onFinish: () -> Void
+    
+    private let textColor = Color(hex: "#F3ECDF")
+    
+    var body: some View {
+        ZStack {
+            Color(hex: "#14111A").opacity(0.92)
+                .ignoresSafeArea()
+            
+            VStack(spacing: Spacing.lg) {
+                IconImage("icon_lotus", size: 44)
+                    .foregroundColor(color)
+                
+                Text(L10n.Counter.Dedication.title)
+                    .font(Typography.title2)
+                    .foregroundColor(textColor)
+                
+                Text(L10n.Counter.Dedication.text)
+                    .font(.system(.body, design: .serif).italic())
+                    .foregroundColor(textColor.opacity(0.85))
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(4)
+                
+                Text("+\(count.formatted())")
+                    .font(Typography.callout)
+                    .foregroundColor(color)
+                
+                Button(action: onFinish) {
+                    Text(L10n.Counter.Dedication.confirm)
+                        .font(Typography.headline)
+                        .foregroundColor(textColor)
+                        .padding(.horizontal, Spacing.xxl)
+                        .padding(.vertical, Spacing.md)
+                        .overlay(Capsule().strokeBorder(color, lineWidth: 1))
+                }
+                .padding(.top, Spacing.sm)
+            }
+            .padding(Spacing.xxl)
         }
     }
 }

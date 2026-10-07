@@ -207,7 +207,7 @@ struct SwipeHintBanner: View {
     var body: some View {
         HStack(spacing: Spacing.sm) {
             Image(systemName: "hand.point.left.fill")
-                .foregroundColor(Color.theme.info)
+                .foregroundColor(Color.theme.accent)
             
             Text(History.swipeHint)
                 .font(Typography.caption)
@@ -221,7 +221,7 @@ struct SwipeHintBanner: View {
             }
         }
         .padding(Spacing.sm)
-        .background(Color.theme.info.opacity(0.1))
+        .background(Color.theme.accent.opacity(0.08))
         .cornerRadius(Spacing.cardRadius)
     }
 }

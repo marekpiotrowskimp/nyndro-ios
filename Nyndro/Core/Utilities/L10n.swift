@@ -44,18 +44,18 @@ enum L10n {
         }
         
         enum Progress {
-            static let title = "onboarding.progress.title".localized(default: "Track Your Progress")
-            static let subtitle = "onboarding.progress.subtitle".localized(default: "Track your progress toward your traditional practice goals")
+            static let title = "onboarding.progress.title".localized(default: "Watch Your Practice Ripen")
+            static let subtitle = "onboarding.progress.subtitle".localized(default: "From the first prostration to 111,111 — see your practice unfold like a lotus")
         }
         
         enum Counter {
-            static let title = "onboarding.counter.title".localized(default: "Simple Counting")
-            static let subtitle = "onboarding.counter.subtitle".localized(default: "Simply tap the screen to count your repetitions")
+            static let title = "onboarding.counter.title".localized(default: "Count Like a Mala")
+            static let subtitle = "onboarding.counter.subtitle".localized(default: "Tap anywhere on the screen — every tap is a bead on your mala")
         }
         
         enum Prediction {
-            static let title = "onboarding.prediction.title".localized(default: "Smart Predictions")
-            static let subtitle = "onboarding.prediction.subtitle".localized(default: "Get insights on when you'll complete your goals based on your practice patterns")
+            static let title = "onboarding.prediction.title".localized(default: "Practice at Your Own Pace")
+            static let subtitle = "onboarding.prediction.subtitle".localized(default: "See when you may complete your practice, following your own rhythm")
         }
         
         enum Reminders {
@@ -137,6 +137,13 @@ enum L10n {
         static let discard = "counter.discard".localized(default: "Discard")
         static let milestone = "counter.milestone".localized(default: "Milestone")
         static let repetitions = "counter.repetitions".localized(default: "repetitions")
+        static let malas = "counter.malas".localized(default: "Completed malas: %@")
+        
+        enum Dedication {
+            static let title = "counter.dedication.title".localized(default: "Dedication of Merit")
+            static let text = "counter.dedication.text".localized(default: "May the good arising from this practice benefit all beings and become the cause of their enlightenment.")
+            static let confirm = "counter.dedication.confirm".localized(default: "May it be so")
+        }
         
         enum Exit {
             static let title = "counter.exit.title".localized(default: "End Session?")
@@ -244,8 +251,11 @@ enum L10n {
     // MARK: - Milestone
     
     enum Milestone {
+        static let days = "milestone.days".localized(default: "%@ days")
+        static let dedication = "milestone.dedication".localized(default: "May this merit benefit all beings.")
+        
         enum PersonalBest {
-            static let title = "milestone.personal_best.title".localized(default: "Personal Best!")
+            static let title = "milestone.personal_best.title".localized(default: "Your Most Devoted Day")
         }
     }
     
@@ -259,6 +269,9 @@ enum L10n {
     // MARK: - Empty States
     
     enum Empty {
+        /// Dhammapada, verse 122
+        static let dharmaQuote = "empty.dharma_quote".localized(default: "“Drop by drop is the water pot filled. Likewise, the wise one, gathering it little by little, fills oneself with good.” — Dhammapada 122")
+        
         enum Practices {
             static let title = "empty.practices.title".localized(default: "No Practices")
             static let message = "empty.practices.message".localized(default: "Add your first practice to get started")

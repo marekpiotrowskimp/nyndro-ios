@@ -27,36 +27,36 @@ enum MilestoneType: String, Codable {
     var displayName: String {
         switch self {
         case .personalBest:
-            return String(localized: "milestone.personal_best", defaultValue: "Personal Best!")
+            return String(localized: "milestone.personal_best", defaultValue: "Your Most Devoted Day")
         case .streak7:
-            return String(localized: "milestone.streak_7", defaultValue: "7 Day Streak!")
+            return String(localized: "milestone.streak_7", defaultValue: "7 Days of Unbroken Practice")
         case .streak21:
-            return String(localized: "milestone.streak_21", defaultValue: "21 Day Streak!")
+            return String(localized: "milestone.streak_21", defaultValue: "21 Days of Unbroken Practice")
         case .streak30:
-            return String(localized: "milestone.streak_30", defaultValue: "30 Day Streak!")
+            return String(localized: "milestone.streak_30", defaultValue: "30 Days of Unbroken Practice")
         case .streak100:
-            return String(localized: "milestone.streak_100", defaultValue: "100 Day Streak!")
+            return String(localized: "milestone.streak_100", defaultValue: "100 Days of Unbroken Practice")
         case .streak365:
-            return String(localized: "milestone.streak_365", defaultValue: "365 Day Streak!")
+            return String(localized: "milestone.streak_365", defaultValue: "A Full Year of Practice")
         case .progress25:
-            return String(localized: "milestone.progress_25", defaultValue: "25% Complete!")
+            return String(localized: "milestone.progress_25", defaultValue: "A Quarter of the Path")
         case .progress50:
-            return String(localized: "milestone.progress_50", defaultValue: "Halfway There!")
+            return String(localized: "milestone.progress_50", defaultValue: "Halfway Along the Path")
         case .progress75:
-            return String(localized: "milestone.progress_75", defaultValue: "75% Complete!")
+            return String(localized: "milestone.progress_75", defaultValue: "Three Quarters of the Path")
         case .progress90:
-            return String(localized: "milestone.progress_90", defaultValue: "Almost There!")
+            return String(localized: "milestone.progress_90", defaultValue: "The Goal Is Near")
         case .completed:
-            return String(localized: "milestone.completed", defaultValue: "Practice Completed!")
+            return String(localized: "milestone.completed", defaultValue: "Practice Fulfilled")
         }
     }
     
     var icon: String {
         switch self {
-        case .personalBest: return "star.fill"
-        case .streak7, .streak21, .streak30, .streak100, .streak365: return "flame.fill"
-        case .progress25, .progress50, .progress75, .progress90: return "chart.bar.fill"
-        case .completed: return "checkmark.seal.fill"
+        case .personalBest: return "icon_jewel"
+        case .streak7, .streak21, .streak30, .streak100, .streak365: return "icon_dharma_wheel"
+        case .progress25, .progress50, .progress75, .progress90: return "icon_lotus"
+        case .completed: return "icon_stupa"
         }
     }
     
@@ -92,9 +92,9 @@ struct MilestoneAchievement {
         
         switch type {
         case .personalBest:
-            return "\(value) repetitions"
+            return "\(value.formatted()) \(L10n.Counter.repetitions)"
         case .streak7, .streak21, .streak30, .streak100, .streak365:
-            return "\(value) days"
+            return String(format: L10n.Milestone.days, value.formatted())
         case .progress25, .progress50, .progress75, .progress90, .completed:
             return "\(value)%"
         }

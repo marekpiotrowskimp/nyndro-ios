@@ -34,52 +34,52 @@ struct PracticeColors {
     
     // MARK: - All Practice Colors
     
-    /// Refuge (Schronienie) - Calm Blue - protection, safety
+    /// Refuge (Schronienie) - Lapis blue - the protection of the Three Jewels
     static let refuge = PracticeColor(
-        lightHex: "#5B8FB9",
-        darkHex: "#7BA3C9"
+        lightHex: "#2F5D9B",
+        darkHex: "#6E9BD6"
     )
     
-    /// Bodhicitta - Warm Rose - love, compassion
+    /// Bodhicitta - Lotus madder - love and compassion
     static let bodhicitta = PracticeColor(
-        lightHex: "#E85D75",
-        darkHex: "#F07D91"
+        lightHex: "#B5485D",
+        darkHex: "#E07B8F"
     )
     
-    /// Vajrasattva (Wadżrasattwa) - Purple - purification, transformation
+    /// Vajrasattva (Wadżrasattwa) - Moonstone - his white, purifying light
     static let vajrasattva = PracticeColor(
-        lightHex: "#9B72CF",
-        darkHex: "#B08DE0"
+        lightHex: "#5F7F9E",
+        darkHex: "#A9C2D8"
     )
     
-    /// Amitabha - Sunset Orange - infinite light
+    /// Amitabha - Vermilion - the red buddha of limitless light
     static let amitabha = PracticeColor(
-        lightHex: "#FF6B35",
-        darkHex: "#FF8555"
+        lightHex: "#B83A2E",
+        darkHex: "#E06B5C"
     )
     
-    /// Mandala - Gold - offering, abundance
+    /// Mandala - Temple gold - offering, abundance
     static let mandala = PracticeColor(
-        lightHex: "#D4AF37",
-        darkHex: "#E5C454"
+        lightHex: "#A9822F",
+        darkHex: "#E0B85A"
     )
     
-    /// Guru Yoga - Saffron - tradition, blessings
+    /// Guru Yoga - Saffron - blessing of the lineage
     static let guruYoga = PracticeColor(
-        lightHex: "#FF9933",
-        darkHex: "#FFB366"
+        lightHex: "#C8741E",
+        darkHex: "#EDA25A"
     )
     
-    /// Chenrezig (Czenrezig) - Teal - compassion, peace
+    /// Chenrezig (Czenrezig) - Turquoise - compassion, peace
     static let chenrezig = PracticeColor(
-        lightHex: "#4ECDC4",
-        darkHex: "#6FE0D8"
+        lightHex: "#2E8C87",
+        darkHex: "#5FC2BB"
     )
     
-    /// Custom practice - Neutral Gray
+    /// Custom practice - Warm stone
     static let custom = PracticeColor(
-        lightHex: "#6B7280",
-        darkHex: "#9CA3AF"
+        lightHex: "#8A7A66",
+        darkHex: "#B8A893"
     )
     
     // MARK: - Color by ID
@@ -97,7 +97,7 @@ struct PracticeColors {
             return amitabha
         case "mandala":
             return mandala
-        case "guru_yoga":
+        case "guru_yoga", "guruyoga":
             return guruYoga
         case "chenrezig":
             return chenrezig

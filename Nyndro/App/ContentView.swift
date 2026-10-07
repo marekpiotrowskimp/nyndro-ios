@@ -70,6 +70,7 @@ struct ContentView: View {
         }
         .onAppear {
             ensureSettingsExist()
+            AppearanceMigration.migrate(in: modelContext)
         }
     }
     

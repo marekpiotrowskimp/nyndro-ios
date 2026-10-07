@@ -72,9 +72,7 @@ struct MonthlyChartView: View {
             }
         }
         .padding(Spacing.cardPadding)
-        .background(Color.theme.cardBackground)
-        .cornerRadius(Spacing.cardRadius)
-        .shadow(color: Color.theme.shadow, radius: 4, x: 0, y: 2)
+        .cardStyle(padding: nil)
     }
     
     // MARK: - Chart View

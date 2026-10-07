@@ -220,7 +220,7 @@ struct AddPracticeView: View {
         let practice = Practice(
             name: trimmedName,
             descriptionText: customDescription.trimmingCharacters(in: .whitespaces),
-            imageName: "plus.circle.fill",
+            imageName: "icon_dharma_wheel",
             colorId: selectedColorId,
             progress: 0,
             maxRepetition: customGoal,
@@ -250,8 +250,7 @@ struct PredefinedPracticeCard: View {
                 .fill(PracticeColors.adaptiveColor(for: practice.colorId))
                 .frame(width: 48, height: 48)
                 .overlay {
-                    Image(systemName: practice.imageName)
-                        .font(.system(size: 20))
+                    IconImage(practice.imageName, size: 20)
                         .foregroundColor(.white)
                 }
             
@@ -281,9 +280,7 @@ struct PredefinedPracticeCard: View {
             }
         }
         .padding(Spacing.cardPadding)
-        .background(Color.theme.cardBackground)
-        .cornerRadius(Spacing.cardRadius)
-        .shadow(color: Color.theme.shadow, radius: 2, x: 0, y: 1)
+        .cardStyle(padding: nil)
     }
 }
 

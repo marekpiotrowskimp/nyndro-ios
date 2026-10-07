@@ -138,7 +138,7 @@ enum PredefinedPracticesLoader {
         PredefinedPractice(
             id: "refuge",
             colorId: "refuge",
-            imageName: "shield.fill",
+            imageName: "icon_three_jewels",
             maxRepetition: 11000,
             defaultRepetition: 108,
             name: .init(en: "Refuge", pl: "Schronienie", de: "Zuflucht"),
@@ -151,7 +151,7 @@ enum PredefinedPracticesLoader {
         PredefinedPractice(
             id: "bodhicitta",
             colorId: "bodhicitta",
-            imageName: "heart.circle.fill",
+            imageName: "icon_lotus",
             maxRepetition: 111111,
             defaultRepetition: 108,
             name: .init(en: "Refuge & Bodhicitta", pl: "Schronienie i Bodhicitta", de: "Zuflucht & Bodhicitta"),
@@ -164,7 +164,7 @@ enum PredefinedPracticesLoader {
         PredefinedPractice(
             id: "vajrasattva",
             colorId: "vajrasattva",
-            imageName: "drop.fill",
+            imageName: "icon_vajra",
             maxRepetition: 111111,
             defaultRepetition: 108,
             name: .init(en: "Vajrasattva", pl: "Wadżrasattwa", de: "Vajrasattva"),
@@ -177,7 +177,7 @@ enum PredefinedPracticesLoader {
         PredefinedPractice(
             id: "custom",
             colorId: "custom",
-            imageName: "plus.circle.fill",
+            imageName: "icon_dharma_wheel",
             maxRepetition: 111111,
             defaultRepetition: 108,
             name: .init(en: "Custom Practice", pl: "Własna praktyka", de: "Eigene Praxis"),

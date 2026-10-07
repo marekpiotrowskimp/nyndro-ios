@@ -145,9 +145,7 @@ struct PracticeDetailView: View {
             }
         }
         .padding(Spacing.cardPadding)
-        .background(Color.theme.cardBackground)
-        .cornerRadius(Spacing.cardRadius)
-        .shadow(color: Color.theme.shadow, radius: 4, x: 0, y: 2)
+        .cardStyle(padding: nil)
     }
     
     // MARK: - Progress Visualization
@@ -186,7 +184,7 @@ struct PracticeDetailView: View {
             QuickActionButton(
                 title: "+1",
                 icon: "hand.tap",
-                color: Color.theme.accentSecondary
+                color: practice.color
             ) {
                 addQuickRepetitions(1)
             }
@@ -194,7 +192,7 @@ struct PracticeDetailView: View {
             QuickActionButton(
                 title: L10n.Practice.custom,
                 icon: "number",
-                color: Color.theme.info
+                color: practice.color
             ) {
                 showingAddManual = true
             }
@@ -234,9 +232,7 @@ struct PracticeDetailView: View {
             }
         }
         .padding(Spacing.cardPadding)
-        .background(Color.theme.cardBackground)
-        .cornerRadius(Spacing.cardRadius)
-        .shadow(color: Color.theme.shadow, radius: 4, x: 0, y: 2)
+        .cardStyle(padding: nil)
     }
     
     // MARK: - Actions
@@ -300,7 +296,11 @@ struct QuickActionButton: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, Spacing.md)
             .background(color.opacity(0.1))
-            .cornerRadius(Spacing.cardRadius)
+            .clipShape(RoundedRectangle(cornerRadius: Spacing.cardRadius, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: Spacing.cardRadius, style: .continuous)
+                    .strokeBorder(color.opacity(0.25), lineWidth: 1)
+            )
         }
     }
 }

@@ -55,14 +55,17 @@ struct PracticeIconView: View {
     
     var body: some View {
         ZStack {
-            // Background
-            RoundedRectangle(cornerRadius: size.cornerRadius)
-                .fill(color.opacity(0.15))
+            // Background - soft circle with a thin ring, like a seal
+            Circle()
+                .fill(color.opacity(0.12))
+                .frame(width: size.backgroundSize, height: size.backgroundSize)
+            
+            Circle()
+                .strokeBorder(color.opacity(0.35), lineWidth: 1)
                 .frame(width: size.backgroundSize, height: size.backgroundSize)
             
             // Icon
-            Image(systemName: imageName)
-                .font(.system(size: size.dimension * 0.6, weight: .medium))
+            IconImage(imageName, size: size.dimension * 0.6)
                 .foregroundColor(color)
         }
     }
@@ -108,23 +111,23 @@ extension PracticeIconView {
 #Preview("Practice Icons") {
     VStack(spacing: 16) {
         HStack(spacing: 12) {
-            PracticeIconView("shield.fill", color: PracticeColors.refuge.adaptive, size: .medium)
+            PracticeIconView("icon_three_jewels", color: PracticeColors.refuge.adaptive, size: .medium)
             Text("Refuge")
         }
         HStack(spacing: 12) {
-            PracticeIconView("heart.circle.fill", color: PracticeColors.bodhicitta.adaptive, size: .medium)
+            PracticeIconView("icon_lotus", color: PracticeColors.bodhicitta.adaptive, size: .medium)
             Text("Bodhicitta")
         }
         HStack(spacing: 12) {
-            PracticeIconView("drop.fill", color: PracticeColors.vajrasattva.adaptive, size: .medium)
+            PracticeIconView("icon_vajra", color: PracticeColors.vajrasattva.adaptive, size: .medium)
             Text("Vajrasattva")
         }
         HStack(spacing: 12) {
-            PracticeIconView("circle.hexagongrid.fill", color: PracticeColors.mandala.adaptive, size: .medium)
+            PracticeIconView("icon_mandala", color: PracticeColors.mandala.adaptive, size: .medium)
             Text("Mandala")
         }
         HStack(spacing: 12) {
-            PracticeIconView("sun.horizon.fill", color: PracticeColors.guruYoga.adaptive, size: .medium)
+            PracticeIconView("icon_guru", color: PracticeColors.guruYoga.adaptive, size: .medium)
             Text("Guru Yoga")
         }
     }
