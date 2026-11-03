@@ -73,3 +73,8 @@ Dependencies/
 
 # XcodeGen generated files are kept but user-specific data is ignored
 # project.yml is source of truth
+
+# sekrety / system
+.env
+secrets.h
+secrets.py
