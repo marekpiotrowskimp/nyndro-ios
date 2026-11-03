@@ -1,17 +1,25 @@
 # Nyndro
 
-Aplikacja iOS do śledzenia buddyjskich praktyk **Ngöndro**: liczniki powtórzeń, postęp, przypomnienia, prognoza ukończenia.
+An iOS app for tracking Buddhist **Ngöndro** practice: repetition counters, progress, reminders and a completion forecast.
 
-- SwiftUI, lokalizacja PL / EN / DE
-- tryb liczenia z haptyką i dźwiękami, kamienie milowe, przypomnienia
-- dostępna w App Store (wersja 1.01)
+## Features
 
-Dokumentacja: [PROJECT_PLAN.md](PROJECT_PLAN.md), [ROADMAP.md](ROADMAP.md).
-Strona wsparcia i polityka prywatności: [`docs/`](docs/) (GitHub Pages).
+- Practices with goals and progress bars, completion forecast based on your pace
+- Counting mode with haptics and sounds
+- Milestones and reminders
+- Polish, English and German localization
+- Available on the App Store (version 1.01)
+
+Documentation (in Polish): [PROJECT_PLAN.md](PROJECT_PLAN.md), [ROADMAP.md](ROADMAP.md).
+Support page and privacy policy: [`docs/`](docs/) (GitHub Pages).
 
 ## Build
 
 ```sh
-xcodegen            # projekt generowany z project.yml
+xcodegen            # the project is generated from project.yml
 open Nyndro.xcodeproj
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
