@@ -39,6 +39,7 @@ struct NyndroApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .tint(Color.theme.accent)
         }
         .modelContainer(sharedModelContainer)
     }

@@ -137,6 +137,7 @@ struct SettingsView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .themedList()
         // Export format selection
         .confirmationDialog(
             L10n.Settings.exportTitle,
@@ -428,10 +429,8 @@ struct AboutView: View {
         ScrollView {
             VStack(spacing: Spacing.xl) {
                 // App Icon
-                Image("mala_icon")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 80, height: 80)
+                IconImage("icon_stupa", size: 70)
+                    .foregroundColor(Color.theme.accent)
                     .padding(.top, Spacing.xl)
                 
                 // App Name

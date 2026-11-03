@@ -2,7 +2,7 @@
   {
     "id": "refuge",
     "colorId": "refuge",
-    "imageName": "shield.fill",
+    "imageName": "icon_three_jewels",
     "maxRepetition": 111111,
     "defaultRepetition": 108,
     "name": {
@@ -19,7 +19,7 @@
   {
     "id": "bodhicitta",
     "colorId": "bodhicitta",
-    "imageName": "heart.circle.fill",
+    "imageName": "icon_lotus",
     "maxRepetition": 111111,
     "defaultRepetition": 108,
     "name": {
@@ -36,7 +36,7 @@
   {
     "id": "vajrasattva",
     "colorId": "vajrasattva",
-    "imageName": "drop.fill",
+    "imageName": "icon_vajra",
     "maxRepetition": 111111,
     "defaultRepetition": 108,
     "name": {
@@ -53,7 +53,7 @@
   {
     "id": "mandala",
     "colorId": "mandala",
-    "imageName": "circle.hexagongrid.fill",
+    "imageName": "icon_mandala",
     "maxRepetition": 111111,
     "defaultRepetition": 108,
     "name": {
@@ -69,8 +69,8 @@
   },
   {
     "id": "guruyoga",
-    "colorId": "guruyoga",
-    "imageName": "sun.max.fill",
+    "colorId": "guru_yoga",
+    "imageName": "icon_guru",
     "maxRepetition": 111111,
     "defaultRepetition": 108,
     "name": {
@@ -87,7 +87,7 @@
   {
     "id": "chenrezig",
     "colorId": "chenrezig",
-    "imageName": "hands.clap.fill",
+    "imageName": "icon_jewel",
     "maxRepetition": 1000000,
     "defaultRepetition": 108,
     "name": {
@@ -104,7 +104,7 @@
   {
     "id": "amitabha",
     "colorId": "amitabha",
-    "imageName": "sparkles",
+    "imageName": "icon_amitabha",
     "maxRepetition": 1000000,
     "defaultRepetition": 108,
     "name": {
@@ -121,7 +121,7 @@
   {
     "id": "custom",
     "colorId": "custom",
-    "imageName": "plus.circle.fill",
+    "imageName": "icon_dharma_wheel",
     "maxRepetition": 111111,
     "defaultRepetition": 108,
     "name": {

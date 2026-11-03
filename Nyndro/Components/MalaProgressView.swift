@@ -273,7 +273,7 @@ struct MalaProgressView: View {
         VStack(spacing: size * 0.02) {
             // Filled count
             Text("\(filledBeads)")
-                .font(.system(size: size * 0.15, weight: .bold, design: .rounded))
+                .font(.system(size: size * 0.15, weight: .light, design: .serif))
                 .foregroundColor(color)
             
             // Total
@@ -382,7 +382,7 @@ struct CompactMalaView: View {
                 
                 // Percentage in center
                 Text("\(Int(progress * 100))%")
-                    .font(.system(size: size * 0.2, weight: .bold, design: .rounded))
+                    .font(.system(size: size * 0.2, weight: .light, design: .serif))
                     .foregroundColor(color)
             }
             .frame(width: size, height: size)

@@ -24,8 +24,10 @@
 		502E4F774688779517AB3AC5 /* Reminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = E64E6EDF3357486B69A348AD /* Reminder.swift */; };
 		5398C5D18072AD407483162E /* Date+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A16A9AAD25AB0DBA2D39EDB0 /* Date+Extensions.swift */; };
 		558AA00D892CA29A72F1FB6C /* PracticeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19E63422C276BBEEB57F16B5 /* PracticeService.swift */; };
+		F8719DC70BD2BAFA45EBAA2F /* AppearanceMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C7FE3AAB156CD98236158B9 /* AppearanceMigration.swift */; };
 		55F657B5748F4628F900F65F /* ImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6722FCC850DC7BD3AC4B67F7 /* ImportService.swift */; };
 		596D2F816D0A0BE0716F859F /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADBC22ED70648570F8A763CD /* EmptyStateView.swift */; };
+		4CFCA9369F24B06759C8C760 /* IconImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BAB1E6D8DFF020DB09F56FB /* IconImage.swift */; };
 		5FD81EF3360CA4ABFA05F8F8 /* Sounds in Resources */ = {isa = PBXBuildFile; fileRef = C35DBB4F54B9D7820BD62549 /* Sounds */; };
 		62BABD697AEF2D2F64959850 /* UserSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34295560168137E3F3595BC1 /* UserSettings.swift */; };
 		65AD9ACE64B9E88C91B034C7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DDED5210DBBDACFEB00EF041 /* Assets.xcassets */; };
@@ -53,6 +55,7 @@
 		F3907A47942039546E85B5B1 /* String+Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C114FA7B16C620B444D6165 /* String+Localization.swift */; };
 		F6866FE08CD5B05F2C41A8BB /* MalaProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 637124D6E9B60CB381C703EA /* MalaProgressView.swift */; };
 		FA508BC128DC9A8A4BB45EB8 /* Spacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F65E351225C43589D48297E /* Spacing.swift */; };
+		BBC83EAF8E86BDEF2F202CF8 /* CardStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA7A84E507865430DFEC0060 /* CardStyle.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -73,6 +76,7 @@
 		12A67270427045D12AB24FB5 /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/Localizable.strings; sourceTree = "<group>"; };
 		1680978F4E2BF5093102131E /* PredefinedPractices.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = PredefinedPractices.json; sourceTree = "<group>"; };
 		19E63422C276BBEEB57F16B5 /* PracticeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeService.swift; sourceTree = "<group>"; };
+		1C7FE3AAB156CD98236158B9 /* AppearanceMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceMigration.swift; sourceTree = "<group>"; };
 		1C190162D36141780DAD0FA6 /* RemindersListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemindersListView.swift; sourceTree = "<group>"; };
 		1F9D17766C4B86AEB98B5171 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		22DF280CCF04D4E665D7699B /* LotusProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotusProgressView.swift; sourceTree = "<group>"; };
@@ -91,6 +95,7 @@
 		637124D6E9B60CB381C703EA /* MalaProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MalaProgressView.swift; sourceTree = "<group>"; };
 		6722FCC850DC7BD3AC4B67F7 /* ImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportService.swift; sourceTree = "<group>"; };
 		6F65E351225C43589D48297E /* Spacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Spacing.swift; sourceTree = "<group>"; };
+		AA7A84E507865430DFEC0060 /* CardStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStyle.swift; sourceTree = "<group>"; };
 		76DB2014C6F38CBA4273272D /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		7E7405BB8287EA50C108491F /* NyndroApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NyndroApp.swift; sourceTree = "<group>"; };
 		8928C13CA2425301155B9867 /* HistoryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryListView.swift; sourceTree = "<group>"; };
@@ -103,6 +108,7 @@
 		A923791665675E3CF7293B9A /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		AA0803120D9B5C4AAD27FD6F /* PracticeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeDetailView.swift; sourceTree = "<group>"; };
 		ADBC22ED70648570F8A763CD /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		3BAB1E6D8DFF020DB09F56FB /* IconImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconImage.swift; sourceTree = "<group>"; };
 		B38855878158B5FFB0D02BE7 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		B56CFEA871112DDC66224F6B /* AddPracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPracticeView.swift; sourceTree = "<group>"; };
 		C1B00B6792607857459062B1 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
@@ -304,6 +310,7 @@
 				C2E3455DCF875E7F9A62E142 /* MilestoneService.swift */,
 				76DB2014C6F38CBA4273272D /* NotificationService.swift */,
 				19E63422C276BBEEB57F16B5 /* PracticeService.swift */,
+				1C7FE3AAB156CD98236158B9 /* AppearanceMigration.swift */,
 				2F07A667089737A59314F54A /* PredictionService.swift */,
 				3D7B033D0E6DA486DB3BB89D /* SoundService.swift */,
 				369E8D0B2F5AF7447CD248F6 /* StatisticsService.swift */,
@@ -322,6 +329,7 @@
 			isa = PBXGroup;
 			children = (
 				ADBC22ED70648570F8A763CD /* EmptyStateView.swift */,
+				3BAB1E6D8DFF020DB09F56FB /* IconImage.swift */,
 				22DF280CCF04D4E665D7699B /* LotusProgressView.swift */,
 				637124D6E9B60CB381C703EA /* MalaProgressView.swift */,
 				92E1DE36C0C4CB6A65573603 /* MilestoneAlertView.swift */,
@@ -401,6 +409,7 @@
 			children = (
 				3105A45317494BCA71E315C6 /* PracticeColors.swift */,
 				6F65E351225C43589D48297E /* Spacing.swift */,
+				AA7A84E507865430DFEC0060 /* CardStyle.swift */,
 				D315811866E8AADE51B3660C /* ThemeColors.swift */,
 				52E3C5BF379E1E3DAD7CD1A3 /* Typography.swift */,
 			);
@@ -614,6 +623,7 @@
 				3BC666BC06431341A918515F /* CounterView.swift in Sources */,
 				5398C5D18072AD407483162E /* Date+Extensions.swift in Sources */,
 				596D2F816D0A0BE0716F859F /* EmptyStateView.swift in Sources */,
+				4CFCA9369F24B06759C8C760 /* IconImage.swift in Sources */,
 				7F4AD02C34A07EDA2216AAC6 /* ExportService.swift in Sources */,
 				A8CC431C3A4BAFA63A17954F /* HapticService.swift in Sources */,
 				BA081AA779001D5E3E4B1E3A /* HistoryEntry.swift in Sources */,
@@ -635,12 +645,14 @@
 				2E7090A93C72C0B0D4FF1063 /* PracticeIconView.swift in Sources */,
 				06929B6DE27E511040FA9259 /* PracticeListView.swift in Sources */,
 				558AA00D892CA29A72F1FB6C /* PracticeService.swift in Sources */,
+				F8719DC70BD2BAFA45EBAA2F /* AppearanceMigration.swift in Sources */,
 				0AC8148767EA204C6B516990 /* PredictionService.swift in Sources */,
 				502E4F774688779517AB3AC5 /* Reminder.swift in Sources */,
 				80D70C37C3F2AF07EEB97DA9 /* RemindersListView.swift in Sources */,
 				7E21D5BF853F61FCA15C1894 /* SettingsView.swift in Sources */,
 				B8073420F4C1B8300D242A2C /* SoundService.swift in Sources */,
 				FA508BC128DC9A8A4BB45EB8 /* Spacing.swift in Sources */,
+				BBC83EAF8E86BDEF2F202CF8 /* CardStyle.swift in Sources */,
 				03F8BA95154F0AF882873CDE /* StatisticsService.swift in Sources */,
 				794A01C2E86F0F969D4BD04A /* StatisticsView.swift in Sources */,
 				F3907A47942039546E85B5B1 /* String+Localization.swift in Sources */,

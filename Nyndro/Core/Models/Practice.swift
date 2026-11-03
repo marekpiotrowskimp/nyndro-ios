@@ -69,7 +69,7 @@ final class Practice {
         id: UUID = UUID(),
         name: String,
         descriptionText: String = "",
-        imageName: String = "plus.circle.fill",
+        imageName: String = "icon_dharma_wheel",
         colorId: String = "custom",
         progress: Int = 0,
         maxRepetition: Int = 111111,

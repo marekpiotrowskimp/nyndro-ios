@@ -38,11 +38,11 @@ struct RemindersListView: View {
                                 toggleReminder(reminder)
                             } label: {
                                 Label(
-                                    reminder.isActive ? "Disable" : "Enable",
+                                    reminder.isActive ? L10n.Reminder.disable : L10n.Reminder.enable,
                                     systemImage: reminder.isActive ? "bell.slash" : "bell"
                                 )
                             }
-                            .tint(reminder.isActive ? .orange : .green)
+                            .tint(reminder.isActive ? Color.theme.warning : Color.theme.success)
                         }
                 }
             }
@@ -62,6 +62,7 @@ struct RemindersListView: View {
         .sheet(item: $reminderToEdit) { reminder in
             EditReminderView(reminder: reminder)
         }
+        .themedList()
     }
     
     // MARK: - Empty State
@@ -236,6 +237,7 @@ struct AddReminderView: View {
             } message: {
                 Text(L10n.Reminder.PermissionRequired.message)
             }
+            .themedList()
         }
     }
     
@@ -351,6 +353,7 @@ struct EditReminderView: View {
                     }
                 }
             }
+            .themedList()
         }
     }
     
@@ -386,6 +389,8 @@ extension L10n {
         static let active = "reminder.active".localized(default: "Active")
         static let next = "reminder.next".localized(default: "Next")
         static let openSettings = "reminder.open_settings".localized(default: "Open Settings")
+        static let enable = "reminder.enable".localized(default: "Enable")
+        static let disable = "reminder.disable".localized(default: "Disable")
         
         enum Empty {
             static let title = "reminder.empty.title".localized(default: "No Reminders")

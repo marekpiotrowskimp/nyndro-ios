@@ -20,12 +20,12 @@
 // MARK: - Onboarding
 "onboarding.welcome.title" = "Welcome to Nyndro";
 "onboarding.welcome.subtitle" = "Your mindful companion for Ngöndro practice";
-"onboarding.progress.title" = "Track Your Progress";
-"onboarding.progress.subtitle" = "Track your progress toward your traditional practice goals";
-"onboarding.counter.title" = "Simple Counting";
-"onboarding.counter.subtitle" = "Simply tap the screen to count your repetitions";
-"onboarding.prediction.title" = "Smart Predictions";
-"onboarding.prediction.subtitle" = "Get insights on when you'll complete your goals based on your practice patterns";
+"onboarding.progress.title" = "Watch Your Practice Ripen";
+"onboarding.progress.subtitle" = "From the first prostration to 111,111 — see your practice unfold like a lotus";
+"onboarding.counter.title" = "Count Like a Mala";
+"onboarding.counter.subtitle" = "Tap anywhere on the screen — every tap is a bead on your mala";
+"onboarding.prediction.title" = "Practice at Your Own Pace";
+"onboarding.prediction.subtitle" = "See when you may complete your practice, following your own rhythm";
 "onboarding.reminders.title" = "Mindful Reminders";
 "onboarding.reminders.subtitle" = "Set gentle reminders to maintain your daily practice";
 "onboarding.next" = "Next";
@@ -65,7 +65,7 @@
 "counter.tap_anywhere" = "Tap anywhere to count";
 "counter.end_session" = "End Session";
 "counter.this_session" = "This session";
-"counter.session_count" = "Session Count";
+"counter.session_count" = "This session: %@";
 "counter.per_tap" = "per tap";
 "counter.tap_value" = "Count per tap";
 "counter.common_values" = "Common Values";
@@ -158,7 +158,7 @@
 "reminder.repeat.monthly" = "Monthly";
 
 // MARK: - Milestone
-"milestone.personal_best.title" = "Personal Best!";
+"milestone.personal_best.title" = "Your Most Devoted Day";
 
 // MARK: - Date
 "date.today" = "Today";
@@ -209,14 +209,52 @@
 "statistics.last_30_days" = "Last 30 Days";
 
 // MARK: - Milestones
-"milestone.personal_best" = "Personal Best!";
-"milestone.streak_7" = "7 Day Streak!";
-"milestone.streak_21" = "21 Day Streak!";
-"milestone.streak_30" = "30 Day Streak!";
-"milestone.streak_100" = "100 Day Streak!";
-"milestone.streak_365" = "365 Day Streak!";
-"milestone.progress_25" = "25% Complete!";
-"milestone.progress_50" = "Halfway There!";
-"milestone.progress_75" = "75% Complete!";
-"milestone.progress_90" = "Almost There!";
-"milestone.completed" = "Practice Completed!";
+"milestone.personal_best" = "Your Most Devoted Day";
+"milestone.streak_7" = "7 Days of Unbroken Practice";
+"milestone.streak_21" = "21 Days of Unbroken Practice";
+"milestone.streak_30" = "30 Days of Unbroken Practice";
+"milestone.streak_100" = "100 Days of Unbroken Practice";
+"milestone.streak_365" = "A Full Year of Practice";
+"milestone.progress_25" = "A Quarter of the Path";
+"milestone.progress_50" = "Halfway Along the Path";
+"milestone.progress_75" = "Three Quarters of the Path";
+"milestone.progress_90" = "The Goal Is Near";
+"milestone.completed" = "Practice Fulfilled";
+
+// MARK: - Practice Spirit (dedication, Dharma quotes)
+"milestone.days" = "%@ days";
+"milestone.dedication" = "May this merit benefit all beings.";
+"counter.malas" = "Completed malas: %@";
+"counter.dedication.title" = "Dedication of Merit";
+"counter.dedication.text" = "May the good arising from this practice benefit all beings and become the cause of their enlightenment.";
+"counter.dedication.confirm" = "May it be so";
+"empty.dharma_quote" = "“Drop by drop is the water pot filled. Likewise, the wise one, gathering it little by little, fills oneself with good.” — Dhammapada 122";
+
+// MARK: - Reminders, Import, Notifications
+"import.mode.merge" = "Merge with existing";
+"import.mode.merge.description" = "Keep existing data and add new items from backup";
+"import.mode.replace" = "Replace all data";
+"import.mode.replace.description" = "Delete all existing data and import from backup";
+"notification.reminder.body" = "Time for your %@ practice";
+"notification.reminder.body.generic" = "Time for your practice";
+"reminder.title" = "Reminders";
+"reminder.add" = "Add Reminder";
+"reminder.edit" = "Edit Reminder";
+"reminder.time" = "Time";
+"reminder.date" = "Date";
+"reminder.repeat" = "Repeat";
+"reminder.active" = "Active";
+"reminder.next" = "Next";
+"reminder.open_settings" = "Open Settings";
+"reminder.empty.title" = "No Reminders";
+"reminder.empty.message" = "A gentle reminder helps keep your daily practice";
+"reminder.permission.title" = "Notifications Required";
+"reminder.permission.message" = "Please enable notifications in Settings to receive practice reminders";
+"reminder.repeat.none.description" = "A one-time reminder at the specified date and time";
+"reminder.repeat.daily.description" = "Reminds you every day at the same time";
+"reminder.repeat.weekly.description" = "Reminds you once a week on the same day";
+"reminder.repeat.monthly.description" = "Reminds you once a month on the same day";
+"settings.progress_style.lotus.description" = "Lotus opening petal by petal";
+"settings.progress_style.mala.description" = "Traditional prayer beads";
+"reminder.enable" = "Enable";
+"reminder.disable" = "Disable";

@@ -31,7 +31,7 @@ struct MilestoneAlertView: View {
                 
                 // Title
                 Text(achievement.type.displayName)
-                    .font(Typography.largeTitle)
+                    .font(Typography.title1)
                     .foregroundColor(Color.theme.textPrimary)
                     .multilineTextAlignment(.center)
                 
@@ -47,6 +47,12 @@ struct MilestoneAlertView: View {
                     .font(Typography.title3)
                     .foregroundColor(achievement.practice.color)
                 
+                // Dedication
+                Text(L10n.Milestone.dedication)
+                    .font(Typography.quote)
+                    .foregroundColor(Color.theme.textSecondary)
+                    .multilineTextAlignment(.center)
+                
                 // Dismiss button
                 Button(action: onDismiss) {
                     Text(L10n.Common.done)
@@ -55,14 +61,12 @@ struct MilestoneAlertView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, Spacing.md)
                         .background(milestoneColor)
-                        .cornerRadius(Spacing.buttonRadius)
+                        .clipShape(Capsule())
                 }
                 .padding(.top, Spacing.md)
             }
             .padding(Spacing.xl)
-            .background(Color.theme.cardBackground)
-            .cornerRadius(Spacing.cardRadius)
-            .shadow(color: Color.theme.shadow, radius: 20, x: 0, y: 10)
+            .cardStyle(padding: nil, shadowRadius: 20)
             .padding(.horizontal, Spacing.xl)
             .scaleEffect(animateScale ? 1.0 : 0.8)
             .opacity(animateScale ? 1.0 : 0)
@@ -80,16 +84,7 @@ struct MilestoneAlertView: View {
     // MARK: - Milestone Color
     
     private var milestoneColor: Color {
-        switch achievement.type {
-        case .personalBest:
-            return Color.theme.accentSecondary
-        case .streak7, .streak21, .streak30, .streak100, .streak365:
-            return Color.theme.warning
-        case .progress50, .completed:
-            return Color.theme.success
-        case .progress25, .progress75, .progress90:
-            return Color.theme.info
-        }
+        achievement.practice.color
     }
     
     // MARK: - Celebration Icon
@@ -119,8 +114,7 @@ struct MilestoneAlertView: View {
                 .frame(width: 80, height: 80)
             
             // Icon
-            Image(systemName: achievement.type.icon)
-                .font(.system(size: 36, weight: .medium))
+            IconImage(achievement.type.icon, size: 36)
                 .foregroundColor(milestoneColor)
         }
     }

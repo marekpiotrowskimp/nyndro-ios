@@ -20,12 +20,12 @@
 // MARK: - Onboarding
 "onboarding.welcome.title" = "Willkommen bei Nyndro";
 "onboarding.welcome.subtitle" = "Dein achtsamer Begleiter für die Ngöndro-Praxis";
-"onboarding.progress.title" = "Verfolge deinen Fortschritt";
-"onboarding.progress.subtitle" = "Verfolge deinen Fortschritt auf dem Weg zu deinen traditionellen Übungszielen";
-"onboarding.counter.title" = "Einfaches Zählen";
-"onboarding.counter.subtitle" = "Tippe einfach auf den Bildschirm, um deine Wiederholungen zu zählen";
-"onboarding.prediction.title" = "Intelligente Vorhersagen";
-"onboarding.prediction.subtitle" = "Erhalte Einblicke, wann du deine Ziele basierend auf deinem Übungsmuster erreichen wirst";
+"onboarding.progress.title" = "Lass deine Praxis reifen";
+"onboarding.progress.subtitle" = "Von der ersten Niederwerfung bis 111.111 – sieh, wie sich deine Praxis wie ein Lotus entfaltet";
+"onboarding.counter.title" = "Zählen wie mit der Mala";
+"onboarding.counter.subtitle" = "Tippe irgendwo auf den Bildschirm – jedes Tippen ist eine Perle deiner Mala";
+"onboarding.prediction.title" = "Praxis in deinem Rhythmus";
+"onboarding.prediction.subtitle" = "Sieh, wann du deine Praxis in deinem eigenen Tempo vollenden kannst";
 "onboarding.reminders.title" = "Achtsame Erinnerungen";
 "onboarding.reminders.subtitle" = "Richte sanfte Erinnerungen ein, um deine tägliche Praxis beizubehalten";
 "onboarding.next" = "Weiter";
@@ -65,7 +65,7 @@
 "counter.tap_anywhere" = "Tippe irgendwo, um zu zählen";
 "counter.end_session" = "Sitzung beenden";
 "counter.this_session" = "Diese Sitzung";
-"counter.session_count" = "Sitzungszähler";
+"counter.session_count" = "Diese Sitzung: %@";
 "counter.per_tap" = "pro Tippen";
 "counter.tap_value" = "Zählwert pro Tippen";
 "counter.common_values" = "Übliche Werte";
@@ -158,7 +158,7 @@
 "reminder.repeat.monthly" = "Monatlich";
 
 // MARK: - Milestone
-"milestone.personal_best.title" = "Persönlicher Rekord!";
+"milestone.personal_best.title" = "Dein hingebungsvollster Tag";
 
 // MARK: - Date
 "date.today" = "Heute";
@@ -209,14 +209,52 @@
 "statistics.last_30_days" = "Letzte 30 Tage";
 
 // MARK: - Milestones
-"milestone.personal_best" = "Persönlicher Rekord!";
-"milestone.streak_7" = "7-Tage-Serie!";
-"milestone.streak_21" = "21-Tage-Serie!";
-"milestone.streak_30" = "30-Tage-Serie!";
-"milestone.streak_100" = "100-Tage-Serie!";
-"milestone.streak_365" = "365-Tage-Serie!";
-"milestone.progress_25" = "25% geschafft!";
-"milestone.progress_50" = "Halbzeit!";
-"milestone.progress_75" = "75% geschafft!";
-"milestone.progress_90" = "Fast geschafft!";
-"milestone.completed" = "Praxis abgeschlossen!";
+"milestone.personal_best" = "Dein hingebungsvollster Tag";
+"milestone.streak_7" = "7 Tage ununterbrochene Praxis";
+"milestone.streak_21" = "21 Tage ununterbrochene Praxis";
+"milestone.streak_30" = "30 Tage ununterbrochene Praxis";
+"milestone.streak_100" = "100 Tage ununterbrochene Praxis";
+"milestone.streak_365" = "Ein ganzes Jahr Praxis";
+"milestone.progress_25" = "Ein Viertel des Weges";
+"milestone.progress_50" = "Die Hälfte des Weges";
+"milestone.progress_75" = "Drei Viertel des Weges";
+"milestone.progress_90" = "Das Ziel ist nah";
+"milestone.completed" = "Praxis vollendet";
+
+// MARK: - Practice Spirit (dedication, Dharma quotes)
+"milestone.days" = "%@ Tage";
+"milestone.dedication" = "Möge dieses Verdienst allen Wesen zugutekommen.";
+"counter.malas" = "Vollendete Malas: %@";
+"counter.dedication.title" = "Widmung des Verdienstes";
+"counter.dedication.text" = "Möge das Gute, das aus dieser Praxis entsteht, allen Wesen nützen und zur Ursache ihrer Erleuchtung werden.";
+"counter.dedication.confirm" = "So sei es";
+"empty.dharma_quote" = "„Tropfen für Tropfen füllt sich der Wasserkrug. Ebenso füllt sich der Weise, nach und nach sammelnd, mit Gutem.“ — Dhammapada 122";
+
+// MARK: - Reminders, Import, Notifications
+"import.mode.merge" = "Mit vorhandenen zusammenführen";
+"import.mode.merge.description" = "Vorhandene Daten behalten und neue aus der Sicherung hinzufügen";
+"import.mode.replace" = "Alle Daten ersetzen";
+"import.mode.replace.description" = "Alle vorhandenen Daten löschen und aus der Sicherung importieren";
+"notification.reminder.body" = "Zeit für deine Praxis: %@";
+"notification.reminder.body.generic" = "Zeit für deine Praxis";
+"reminder.title" = "Erinnerungen";
+"reminder.add" = "Erinnerung hinzufügen";
+"reminder.edit" = "Erinnerung bearbeiten";
+"reminder.time" = "Uhrzeit";
+"reminder.date" = "Datum";
+"reminder.repeat" = "Wiederholen";
+"reminder.active" = "Aktiv";
+"reminder.next" = "Nächste";
+"reminder.open_settings" = "Einstellungen öffnen";
+"reminder.empty.title" = "Keine Erinnerungen";
+"reminder.empty.message" = "Eine sanfte Erinnerung hilft, die tägliche Praxis beizubehalten";
+"reminder.permission.title" = "Mitteilungen erforderlich";
+"reminder.permission.message" = "Bitte aktiviere Mitteilungen in den Einstellungen, um Erinnerungen an deine Praxis zu erhalten";
+"reminder.repeat.none.description" = "Einmalige Erinnerung zum gewählten Datum und zur gewählten Uhrzeit";
+"reminder.repeat.daily.description" = "Erinnert dich jeden Tag zur gleichen Zeit";
+"reminder.repeat.weekly.description" = "Erinnert dich einmal pro Woche am selben Tag";
+"reminder.repeat.monthly.description" = "Erinnert dich einmal im Monat am selben Tag";
+"settings.progress_style.lotus.description" = "Lotus, der sich Blatt für Blatt öffnet";
+"settings.progress_style.mala.description" = "Traditionelle Mala";
+"reminder.enable" = "Aktivieren";
+"reminder.disable" = "Deaktivieren";

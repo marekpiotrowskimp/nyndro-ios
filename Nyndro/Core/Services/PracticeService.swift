@@ -65,7 +65,7 @@ final class PracticeService: ObservableObject {
     func createCustomPractice(
         name: String,
         description: String = "",
-        imageName: String = "plus.circle.fill",
+        imageName: String = "icon_dharma_wheel",
         colorId: String = "custom",
         maxRepetition: Int = Constants.defaultMaxRepetition,
         defaultRepetition: Int = Constants.defaultRepetition

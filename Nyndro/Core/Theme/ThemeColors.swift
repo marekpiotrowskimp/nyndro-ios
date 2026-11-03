@@ -15,120 +15,126 @@ struct ThemeColors {
     
     /// Main app background
     static let background = Color(
-        lightHex: "#FAFAFA",
-        darkHex: "#121212"
+        lightHex: "#F6F1E7",
+        darkHex: "#15121B"
     )
     
     /// Card and elevated surface background
     static let cardBackground = Color(
-        lightHex: "#FFFFFF",
-        darkHex: "#1E1E1E"
+        lightHex: "#FFFCF6",
+        darkHex: "#211C27"
     )
     
     /// Secondary background for groupings
     static let secondaryBackground = Color(
-        lightHex: "#F5F5F5",
-        darkHex: "#2D2D2D"
+        lightHex: "#EFE7D8",
+        darkHex: "#2A2431"
     )
     
     /// Tertiary background
     static let tertiaryBackground = Color(
-        lightHex: "#EBEBEB",
-        darkHex: "#3D3D3D"
+        lightHex: "#E5DAC6",
+        darkHex: "#362F3D"
     )
     
     // MARK: - Text
     
     /// Primary text color
     static let textPrimary = Color(
-        lightHex: "#1A1A1A",
-        darkHex: "#FAFAFA"
+        lightHex: "#2B2118",
+        darkHex: "#F3ECDF"
     )
     
     /// Secondary text color
     static let textSecondary = Color(
-        lightHex: "#666666",
-        darkHex: "#A0A0A0"
+        lightHex: "#6E6052",
+        darkHex: "#B5AA9A"
     )
     
     /// Tertiary/placeholder text color
     static let textTertiary = Color(
-        lightHex: "#999999",
-        darkHex: "#707070"
+        lightHex: "#9C8F80",
+        darkHex: "#7F7568"
     )
     
     // MARK: - Accent Colors
     
-    /// Main accent color (Saffron)
+    /// Main accent color (deep saffron)
     static let accent = Color(
-        lightHex: "#FF9933",
-        darkHex: "#FFB366"
+        lightHex: "#A9621B",
+        darkHex: "#E8A24F"
     )
     
-    /// Secondary accent
+    /// Secondary accent (temple gold)
     static let accentSecondary = Color(
-        lightHex: "#D4AF37",
-        darkHex: "#E5C454"
+        lightHex: "#A9822F",
+        darkHex: "#D9B865"
+    )
+    
+    /// Monastic maroon - used sparingly for ritual accents
+    static let maroon = Color(
+        lightHex: "#7A2430",
+        darkHex: "#C2535F"
     )
     
     // MARK: - Semantic Colors
     
     /// Success state
     static let success = Color(
-        lightHex: "#4CAF50",
-        darkHex: "#66BB6A"
+        lightHex: "#5E7F4A",
+        darkHex: "#8FB477"
     )
     
     /// Warning state
     static let warning = Color(
-        lightHex: "#FF9800",
-        darkHex: "#FFB74D"
+        lightHex: "#C27C2C",
+        darkHex: "#E3A456"
     )
     
     /// Error state
     static let error = Color(
-        lightHex: "#F44336",
-        darkHex: "#EF5350"
+        lightHex: "#A8322D",
+        darkHex: "#E06A5F"
     )
     
     /// Info state
     static let info = Color(
-        lightHex: "#2196F3",
-        darkHex: "#64B5F6"
+        lightHex: "#3F6E9A",
+        darkHex: "#7FA8D1"
     )
     
     // MARK: - Progress Bar Specific
     
     /// Empty progress track
     static let progressEmpty = Color(
-        lightHex: "#E0E0E0",
-        darkHex: "#3D3D3D"
+        lightHex: "#E6DCCB",
+        darkHex: "#332D3A"
     )
     
     /// Lotus water background
     static let lotusWater = Color(
-        lightHex: "#E3F2FD",
-        darkHex: "#0D1B2A"
+        lightHex: "#EAF0EE",
+        darkHex: "#1A2230"
     )
     
     /// Lotus stem color
     static let lotusStem = Color(
-        lightHex: "#2E7D32",
-        darkHex: "#4CAF50"
+        lightHex: "#5E7F4A",
+        darkHex: "#7FA36A"
     )
     
     /// Lotus leaf color
     static let lotusLeaf = Color(
-        lightHex: "#388E3C",
-        darkHex: "#66BB6A"
+        lightHex: "#6B8C55",
+        darkHex: "#8FB477"
     )
     
     // MARK: - Mala Specific
     
     /// Mala bead empty
     static let malaBeadEmpty = Color(
-        lightHex: "#D0D0D0",
-        darkHex: "#404040"
+        lightHex: "#DDD2BF",
+        darkHex: "#3A3440"
     )
     
     /// Mala guru bead color
@@ -147,20 +153,26 @@ struct ThemeColors {
     
     /// Divider line
     static let divider = Color(
-        lightHex: "#E0E0E0",
-        darkHex: "#333333"
+        lightHex: "#E4D9C6",
+        darkHex: "#2F2A36"
     )
     
     /// Border color
     static let border = Color(
-        lightHex: "#D0D0D0",
-        darkHex: "#404040"
+        lightHex: "#D8CBB4",
+        darkHex: "#3E3746"
+    )
+    
+    /// Hairline gold border around cards
+    static let cardBorder = Color(
+        lightHex: "#E6D6B4",
+        darkHex: "#3A3242"
     )
     
     // MARK: - Shadows
     
-    /// Card shadow color
-    static let shadow = Color.black.opacity(0.1)
+    /// Card shadow color (warm, soft)
+    static let shadow = Color(hex: "#5A3E1B").opacity(0.08)
 }
 
 // MARK: - Color Extension for Theme Access

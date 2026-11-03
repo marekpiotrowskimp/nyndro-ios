@@ -19,36 +19,36 @@ struct OnboardingView: View {
             title: "Welcome to Nyndro",
             titleLocalized: L10n.Onboarding.Welcome.title,
             subtitle: L10n.Onboarding.Welcome.subtitle,
-            imageName: "mala_icon",
-            color: Color(hex: "#FF9933")
+            imageName: "icon_stupa",
+            color: Color.theme.accent
         ),
         OnboardingPage(
             title: "Track Your Progress",
             titleLocalized: L10n.Onboarding.Progress.title,
             subtitle: L10n.Onboarding.Progress.subtitle,
-            imageName: "chart.line.uptrend.xyaxis",
-            color: Color(hex: "#4ECDC4")
+            imageName: "icon_lotus",
+            color: PracticeColors.bodhicitta.adaptive
         ),
         OnboardingPage(
             title: "Easy Counting",
             titleLocalized: L10n.Onboarding.Counter.title,
             subtitle: L10n.Onboarding.Counter.subtitle,
-            imageName: "hand.tap.fill",
-            color: Color(hex: "#9B72CF")
+            imageName: "mala_icon",
+            color: PracticeColors.guruYoga.adaptive
         ),
         OnboardingPage(
             title: "Smart Predictions",
             titleLocalized: L10n.Onboarding.Prediction.title,
             subtitle: L10n.Onboarding.Prediction.subtitle,
-            imageName: "calendar.badge.clock",
-            color: Color(hex: "#D4AF37")
+            imageName: "sunrise",
+            color: PracticeColors.mandala.adaptive
         ),
         OnboardingPage(
             title: "Stay on Track",
             titleLocalized: L10n.Onboarding.Reminders.title,
             subtitle: L10n.Onboarding.Reminders.subtitle,
-            imageName: "bell.fill",
-            color: Color(hex: "#E85D75")
+            imageName: "bell",
+            color: PracticeColors.refuge.adaptive
         )
     ]
     
@@ -144,17 +144,12 @@ struct OnboardingPageView: View {
                     .fill(page.color.opacity(0.15))
                     .frame(width: 160, height: 160)
                 
-                // SF Symbols contain ".", asset images don't
-                if page.imageName.contains(".") {
-                    Image(systemName: page.imageName)
-                        .font(.system(size: 64))
-                        .foregroundColor(page.color)
-                } else {
-                    Image(page.imageName)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 80, height: 80)
-                }
+                Circle()
+                    .strokeBorder(page.color.opacity(0.35), lineWidth: 1)
+                    .frame(width: 160, height: 160)
+                
+                IconImage(page.imageName, size: 64, weight: .light)
+                    .foregroundColor(page.color)
             }
             
             // Text

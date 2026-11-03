@@ -78,7 +78,7 @@ enum ProgressBarStyle: String, Codable, CaseIterable {
     
     var icon: String {
         switch self {
-        case .lotus: return "leaf.fill"
+        case .lotus: return "icon_lotus"
         case .mala: return "mala_icon"
         }
     }

@@ -139,14 +139,14 @@ struct StatisticsView: View {
                     
                     VStack(spacing: Spacing.sm) {
                         PredictionRow(
-                            icon: "hare.fill",
+                            icon: "sunrise",
                             label: L10n.Statistics.optimistic,
                             date: stats.optimisticDate,
                             color: .theme.success
                         )
                         
                         PredictionRow(
-                            icon: "tortoise.fill",
+                            icon: "moon.stars",
                             label: L10n.Statistics.mostLikely,
                             date: stats.mostLikelyDate,
                             color: .theme.accent
@@ -450,9 +450,7 @@ struct StatCard<Content: View>: View {
         }
         .padding(Spacing.cardPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.theme.cardBackground)
-        .cornerRadius(Spacing.cardRadius)
-        .shadow(color: Color.theme.shadow, radius: 4, x: 0, y: 2)
+        .cardStyle(padding: nil)
     }
 }
 
