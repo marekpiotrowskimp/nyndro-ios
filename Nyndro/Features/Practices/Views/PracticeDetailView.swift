@@ -42,7 +42,7 @@ struct PracticeDetailView: View {
         }
         .background(Color.theme.background)
         .navigationTitle(practice.name)
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
@@ -288,6 +288,7 @@ struct QuickActionButton: View {
             VStack(spacing: Spacing.xs) {
                 Image(systemName: icon)
                     .font(.system(size: 20))
+                    .frame(height: 24)
                 
                 Text(title)
                     .font(Typography.caption)
@@ -425,6 +426,7 @@ struct EditPracticeSheet: View {
                 defaultRepetition = practice.defaultRepetition
                 selectedColorId = practice.colorId
             }
+            .themedList()
         }
     }
     
@@ -507,6 +509,7 @@ struct PracticeHistoryView: View {
                 }
             }
             .listStyle(.insetGrouped)
+            .themedList()
         }
         .navigationTitle(L10n.Practice.editHistory)
         .navigationBarTitleDisplayMode(.inline)

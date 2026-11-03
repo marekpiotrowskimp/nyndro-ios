@@ -137,6 +137,7 @@ struct SettingsView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .themedList()
         // Export format selection
         .confirmationDialog(
             L10n.Settings.exportTitle,

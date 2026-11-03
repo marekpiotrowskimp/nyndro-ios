@@ -65,7 +65,7 @@
 "counter.tap_anywhere" = "Tippe irgendwo, um zu zählen";
 "counter.end_session" = "Sitzung beenden";
 "counter.this_session" = "Diese Sitzung";
-"counter.session_count" = "Sitzungszähler";
+"counter.session_count" = "Diese Sitzung: %@";
 "counter.per_tap" = "pro Tippen";
 "counter.tap_value" = "Zählwert pro Tippen";
 "counter.common_values" = "Übliche Werte";
@@ -229,3 +229,32 @@
 "counter.dedication.text" = "Möge das Gute, das aus dieser Praxis entsteht, allen Wesen nützen und zur Ursache ihrer Erleuchtung werden.";
 "counter.dedication.confirm" = "So sei es";
 "empty.dharma_quote" = "„Tropfen für Tropfen füllt sich der Wasserkrug. Ebenso füllt sich der Weise, nach und nach sammelnd, mit Gutem.“ — Dhammapada 122";
+
+// MARK: - Reminders, Import, Notifications
+"import.mode.merge" = "Mit vorhandenen zusammenführen";
+"import.mode.merge.description" = "Vorhandene Daten behalten und neue aus der Sicherung hinzufügen";
+"import.mode.replace" = "Alle Daten ersetzen";
+"import.mode.replace.description" = "Alle vorhandenen Daten löschen und aus der Sicherung importieren";
+"notification.reminder.body" = "Zeit für deine Praxis: %@";
+"notification.reminder.body.generic" = "Zeit für deine Praxis";
+"reminder.title" = "Erinnerungen";
+"reminder.add" = "Erinnerung hinzufügen";
+"reminder.edit" = "Erinnerung bearbeiten";
+"reminder.time" = "Uhrzeit";
+"reminder.date" = "Datum";
+"reminder.repeat" = "Wiederholen";
+"reminder.active" = "Aktiv";
+"reminder.next" = "Nächste";
+"reminder.open_settings" = "Einstellungen öffnen";
+"reminder.empty.title" = "Keine Erinnerungen";
+"reminder.empty.message" = "Eine sanfte Erinnerung hilft, die tägliche Praxis beizubehalten";
+"reminder.permission.title" = "Mitteilungen erforderlich";
+"reminder.permission.message" = "Bitte aktiviere Mitteilungen in den Einstellungen, um Erinnerungen an deine Praxis zu erhalten";
+"reminder.repeat.none.description" = "Einmalige Erinnerung zum gewählten Datum und zur gewählten Uhrzeit";
+"reminder.repeat.daily.description" = "Erinnert dich jeden Tag zur gleichen Zeit";
+"reminder.repeat.weekly.description" = "Erinnert dich einmal pro Woche am selben Tag";
+"reminder.repeat.monthly.description" = "Erinnert dich einmal im Monat am selben Tag";
+"settings.progress_style.lotus.description" = "Lotus, der sich Blatt für Blatt öffnet";
+"settings.progress_style.mala.description" = "Traditionelle Mala";
+"reminder.enable" = "Aktivieren";
+"reminder.disable" = "Deaktivieren";

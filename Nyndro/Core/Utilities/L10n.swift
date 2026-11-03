@@ -126,7 +126,7 @@ enum L10n {
         static let tapAnywhere = "counter.tap_anywhere".localized(default: "Tap anywhere to count")
         static let endSession = "counter.end_session".localized(default: "End Session")
         static let thisSession = "counter.this_session".localized(default: "This session")
-        static let sessionCount = "counter.session_count".localized(default: "Session Count")
+        static let sessionCount = "counter.session_count".localized(default: "This session: %@")
         static let perTap = "counter.per_tap".localized(default: "per tap")
         static let tapValue = "counter.tap_value".localized(default: "Count per tap")
         static let commonValues = "counter.common_values".localized(default: "Common Values")

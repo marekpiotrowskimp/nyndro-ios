@@ -65,7 +65,7 @@
 "counter.tap_anywhere" = "Tap anywhere to count";
 "counter.end_session" = "End Session";
 "counter.this_session" = "This session";
-"counter.session_count" = "Session Count";
+"counter.session_count" = "This session: %@";
 "counter.per_tap" = "per tap";
 "counter.tap_value" = "Count per tap";
 "counter.common_values" = "Common Values";
@@ -229,3 +229,32 @@
 "counter.dedication.text" = "May the good arising from this practice benefit all beings and become the cause of their enlightenment.";
 "counter.dedication.confirm" = "May it be so";
 "empty.dharma_quote" = "“Drop by drop is the water pot filled. Likewise, the wise one, gathering it little by little, fills oneself with good.” — Dhammapada 122";
+
+// MARK: - Reminders, Import, Notifications
+"import.mode.merge" = "Merge with existing";
+"import.mode.merge.description" = "Keep existing data and add new items from backup";
+"import.mode.replace" = "Replace all data";
+"import.mode.replace.description" = "Delete all existing data and import from backup";
+"notification.reminder.body" = "Time for your %@ practice";
+"notification.reminder.body.generic" = "Time for your practice";
+"reminder.title" = "Reminders";
+"reminder.add" = "Add Reminder";
+"reminder.edit" = "Edit Reminder";
+"reminder.time" = "Time";
+"reminder.date" = "Date";
+"reminder.repeat" = "Repeat";
+"reminder.active" = "Active";
+"reminder.next" = "Next";
+"reminder.open_settings" = "Open Settings";
+"reminder.empty.title" = "No Reminders";
+"reminder.empty.message" = "A gentle reminder helps keep your daily practice";
+"reminder.permission.title" = "Notifications Required";
+"reminder.permission.message" = "Please enable notifications in Settings to receive practice reminders";
+"reminder.repeat.none.description" = "A one-time reminder at the specified date and time";
+"reminder.repeat.daily.description" = "Reminds you every day at the same time";
+"reminder.repeat.weekly.description" = "Reminds you once a week on the same day";
+"reminder.repeat.monthly.description" = "Reminds you once a month on the same day";
+"settings.progress_style.lotus.description" = "Lotus opening petal by petal";
+"settings.progress_style.mala.description" = "Traditional prayer beads";
+"reminder.enable" = "Enable";
+"reminder.disable" = "Disable";

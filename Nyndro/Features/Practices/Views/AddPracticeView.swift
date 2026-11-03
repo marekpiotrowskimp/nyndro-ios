@@ -166,6 +166,7 @@ struct AddPracticeView: View {
         .sheet(isPresented: $showingGoalPicker) {
             GoalPickerSheet(selectedGoal: $customGoal)
         }
+        .themedList()
     }
     
     // MARK: - Color Picker
@@ -343,6 +344,7 @@ struct GoalPickerSheet: View {
                     }
                 }
             }
+            .themedList()
         }
         .presentationDetents([.medium])
     }

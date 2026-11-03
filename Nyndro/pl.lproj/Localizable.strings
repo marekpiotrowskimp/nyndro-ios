@@ -65,7 +65,7 @@
 "counter.tap_anywhere" = "Dotknij gdziekolwiek, aby liczyć";
 "counter.end_session" = "Zakończ sesję";
 "counter.this_session" = "Ta sesja";
-"counter.session_count" = "Licznik sesji";
+"counter.session_count" = "Ta sesja: %@";
 "counter.per_tap" = "na dotknięcie";
 "counter.tap_value" = "Wartość na dotknięcie";
 "counter.common_values" = "Typowe wartości";
@@ -229,3 +229,32 @@
 "counter.dedication.text" = "Niech dobro, które powstało dzięki tej praktyce, przyniesie pożytek wszystkim istotom i stanie się przyczyną ich oświecenia.";
 "counter.dedication.confirm" = "Niech tak będzie";
 "empty.dharma_quote" = "„Kropla po kropli napełnia się dzban wody. Tak i mądry, gromadząc dobro po trochu, napełnia się nim.” — Dhammapada 122";
+
+// MARK: - Reminders, Import, Notifications
+"import.mode.merge" = "Połącz z istniejącymi";
+"import.mode.merge.description" = "Zachowaj obecne dane i dodaj nowe z kopii zapasowej";
+"import.mode.replace" = "Zastąp wszystkie dane";
+"import.mode.replace.description" = "Usuń wszystkie obecne dane i zaimportuj z kopii zapasowej";
+"notification.reminder.body" = "Czas na praktykę: %@";
+"notification.reminder.body.generic" = "Czas na praktykę";
+"reminder.title" = "Przypomnienia";
+"reminder.add" = "Dodaj przypomnienie";
+"reminder.edit" = "Edytuj przypomnienie";
+"reminder.time" = "Godzina";
+"reminder.date" = "Data";
+"reminder.repeat" = "Powtarzanie";
+"reminder.active" = "Aktywne";
+"reminder.next" = "Następne";
+"reminder.open_settings" = "Otwórz Ustawienia";
+"reminder.empty.title" = "Brak przypomnień";
+"reminder.empty.message" = "Delikatne przypomnienie pomaga utrzymać codzienną praktykę";
+"reminder.permission.title" = "Wymagane powiadomienia";
+"reminder.permission.message" = "Włącz powiadomienia w Ustawieniach, aby otrzymywać przypomnienia o praktyce";
+"reminder.repeat.none.description" = "Jednorazowe przypomnienie o wybranej dacie i godzinie";
+"reminder.repeat.daily.description" = "Przypomina codziennie o tej samej porze";
+"reminder.repeat.weekly.description" = "Przypomina raz w tygodniu, tego samego dnia";
+"reminder.repeat.monthly.description" = "Przypomina raz w miesiącu, tego samego dnia";
+"settings.progress_style.lotus.description" = "Lotos otwierający się płatek po płatku";
+"settings.progress_style.mala.description" = "Tradycyjna mala";
+"reminder.enable" = "Włącz";
+"reminder.disable" = "Wyłącz";

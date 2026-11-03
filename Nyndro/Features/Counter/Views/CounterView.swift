@@ -29,6 +29,11 @@ struct CounterView: View {
     /// Calm, warm off-white used for text on the dark counter background
     private let textColor = Color(hex: "#F3ECDF")
     
+    /// The counter background is always dark, so use the practice color's dark-mode variant for contrast
+    private var glowColor: Color {
+        practice.practiceColor.dark
+    }
+    
     private var userSettings: UserSettings {
         settings.first ?? UserSettings.default
     }
@@ -50,8 +55,9 @@ struct CounterView: View {
                     
                     Spacer()
                     
-                    // Main counter display
+                    // Main counter display - purely visual, taps fall through to the background
                     counterDisplay
+                        .allowsHitTesting(false)
                     
                     Spacer()
                     
@@ -69,7 +75,7 @@ struct CounterView: View {
                 
                 // Dedication of merit after saving the session
                 if showingDedication {
-                    DedicationView(color: practice.color, count: sessionCount) {
+                    DedicationView(color: glowColor, count: sessionCount) {
                         dismiss()
                     }
                     .transition(.opacity)
@@ -117,7 +123,7 @@ struct CounterView: View {
             Color(hex: "#14111A")
             
             RadialGradient(
-                colors: [practice.color.opacity(0.35), practice.color.opacity(0)],
+                colors: [glowColor.opacity(0.35), glowColor.opacity(0)],
                 center: .center,
                 startRadius: 0,
                 endRadius: 420
@@ -148,6 +154,7 @@ struct CounterView: View {
                     .font(Typography.caption)
                     .foregroundColor(textColor.opacity(0.6))
             }
+            .allowsHitTesting(false)
             
             Spacer()
             
@@ -180,7 +187,7 @@ struct CounterView: View {
                 MalaRing(
                     beadCount: malaBeadCount,
                     litBeads: litBeads,
-                    color: practice.color,
+                    color: glowColor,
                     emptyColor: textColor.opacity(0.15)
                 )
                 .frame(width: 280, height: 280)
@@ -203,7 +210,7 @@ struct CounterView: View {
                     if completedMalas > 0 {
                         Text(String(format: L10n.Counter.malas, completedMalas.formatted()))
                             .font(Typography.caption)
-                            .foregroundColor(practice.color)
+                            .foregroundColor(glowColor)
                             .padding(.top, Spacing.xxs)
                     }
                 }
@@ -217,7 +224,7 @@ struct CounterView: View {
                         .fill(textColor.opacity(0.12))
                     
                     Capsule()
-                        .fill(practice.color)
+                        .fill(glowColor)
                         .frame(width: geometry.size.width * practice.progressPercentage)
                         .animation(.spring(response: 0.3), value: practice.progressPercentage)
                 }
@@ -256,6 +263,7 @@ struct CounterView: View {
                     .foregroundColor(textColor.opacity(0.5))
             }
             .frame(minWidth: 100)
+            .allowsHitTesting(false)
             
             // Quick increment buttons
             CounterControlButton(
@@ -468,7 +476,7 @@ struct DedicationView: View {
     
     var body: some View {
         ZStack {
-            Color(hex: "#14111A").opacity(0.92)
+            Color(hex: "#14111A").opacity(0.97)
                 .ignoresSafeArea()
             
             VStack(spacing: Spacing.lg) {
@@ -572,6 +580,7 @@ struct IncrementPickerSheet: View {
                     }
                 }
             }
+            .themedList()
         }
         .presentationDetents([.medium])
     }

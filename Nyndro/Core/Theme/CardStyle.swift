@@ -30,3 +30,12 @@ extension View {
         modifier(CardStyle(padding: padding, shadowRadius: shadowRadius))
     }
 }
+
+extension View {
+    /// Lists and forms on the app's warm background instead of the system grouped gray
+    func themedList() -> some View {
+        self
+            .scrollContentBackground(.hidden)
+            .background(Color.theme.background)
+    }
+}
