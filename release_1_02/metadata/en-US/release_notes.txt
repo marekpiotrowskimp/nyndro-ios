@@ -1,0 +1,7 @@
+• New look: a calmer, warmer design with parchment, saffron, gold and maroon tones, traditional colours for each practice, and serif headings
+• New app icon based on the Enlightenment Stupa in Kuchary
+• Hand-drawn practice icons: the Three Jewels, lotus, vajra, mandala, guru, jewel, Amitabha, the Dharma wheel and the stupa
+• Redesigned counter: a dark, quiet background, a 108-bead mala ring, and a dedication of merit after you save a session
+• Redrawn lotus progress view, gentler milestone messages, and a Dhammapada quote on empty screens
+• Updated onboarding in English, Polish and German
+• Fixed the wrong colour on Guru Yoga; your saved practices switch to the new icons automatically
