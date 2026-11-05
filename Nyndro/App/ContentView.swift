@@ -71,6 +71,11 @@ struct ContentView: View {
         .onAppear {
             ensureSettingsExist()
             AppearanceMigration.migrate(in: modelContext)
+            #if DEBUG
+            if ScreenshotMode.isActive, let tab = Tab(rawValue: ScreenshotMode.screen) {
+                selectedTab = tab
+            }
+            #endif
         }
     }
     

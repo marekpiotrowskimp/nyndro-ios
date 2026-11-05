@@ -1,0 +1,7 @@
+• Nowy wygląd: spokojniejszy, cieplejszy design w odcieniach pergaminu, szafranu, złota i bordo, tradycyjne kolory dla każdej praktyki i szeryfowe nagłówki
+• Nowa ikona aplikacji inspirowana Stupą Oświecenia w Kucharach
+• Ręcznie rysowane ikony praktyk: Trzy Klejnoty, lotos, wadżra, mandala, guru, klejnot, Amitabha, koło Dharmy i stupa
+• Nowy licznik: ciemne, spokojne tło, pierścień mali ze 108 koralików i dedykacja zasługi po zapisaniu sesji
+• Odświeżony widok postępu z lotosem, łagodniejsze komunikaty o kamieniach milowych i cytat z Dhammapady na pustych ekranach
+• Zaktualizowane wprowadzenie po polsku, angielsku i niemiecku
+• Poprawiony kolor Guru Jogi; zapisane praktyki automatycznie otrzymują nowe ikony

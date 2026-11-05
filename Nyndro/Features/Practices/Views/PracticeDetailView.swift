@@ -72,6 +72,13 @@ struct PracticeDetailView: View {
                 }
             }
         }
+        #if DEBUG
+        .onAppear {
+            if ScreenshotMode.isActive, ScreenshotMode.screen == "counter" {
+                showingCounter = true
+            }
+        }
+        #endif
         .fullScreenCover(isPresented: $showingCounter) {
             CounterView(practice: practice)
         }

@@ -16,6 +16,9 @@ struct PracticeListView: View {
     @State private var showingAddPractice = false
     @State private var practiceToDelete: Practice?
     @State private var showingDeleteConfirmation = false
+    #if DEBUG
+    @State private var screenshotPractice: Practice?
+    #endif
     
     var body: some View {
         NavigationStack {
@@ -40,6 +43,16 @@ struct PracticeListView: View {
             .sheet(isPresented: $showingAddPractice) {
                 AddPracticeView()
             }
+            #if DEBUG
+            .navigationDestination(item: $screenshotPractice) { practice in
+                PracticeDetailView(practice: practice)
+            }
+            .onAppear {
+                if ScreenshotMode.isActive, ["detail", "counter"].contains(ScreenshotMode.screen) {
+                    screenshotPractice = practices.first { $0.order == ScreenshotMode.featuredPracticeOrder }
+                }
+            }
+            #endif
             .alert(L10n.Common.delete, isPresented: $showingDeleteConfirmation) {
                 Button(L10n.Common.cancel, role: .cancel) { }
                 Button(L10n.Common.delete, role: .destructive) {

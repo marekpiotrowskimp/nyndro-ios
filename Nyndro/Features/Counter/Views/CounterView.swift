@@ -87,6 +87,9 @@ struct CounterView: View {
         .onAppear {
             applyScreenSettings()
             tapIncrement = practice.defaultRepetition
+            #if DEBUG
+            if ScreenshotMode.isActive { sessionCount = 72 }
+            #endif
         }
         .onDisappear {
             resetScreenSettings()

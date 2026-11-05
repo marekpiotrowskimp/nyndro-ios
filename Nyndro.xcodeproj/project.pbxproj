@@ -15,6 +15,7 @@
 		0AC8148767EA204C6B516990 /* PredictionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F07A667089737A59314F54A /* PredictionService.swift */; };
 		109E14C4721B0DE0F3D323B7 /* AddPracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B56CFEA871112DDC66224F6B /* AddPracticeView.swift */; };
 		272D2EFAB9E360CCBBD591D3 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F43E247452A6EE6FE8A08D00 /* ContentView.swift */; };
+		5C2E0F1A9D3B4A7E8F60A1B2 /* ScreenshotMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C2E0F1A9D3B4A7E8F60A1B3 /* ScreenshotMode.swift */; };
 		2E0A833861C3A32ECD5D2ED4 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F9D17766C4B86AEB98B5171 /* Constants.swift */; };
 		2E7090A93C72C0B0D4FF1063 /* PracticeIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F699561936388A75598AFD99 /* PracticeIconView.swift */; };
 		30EFEC6025C612D1B45A510E /* Practice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E9A06BD4ADAFFFC8E24F9EB /* Practice.swift */; };
@@ -78,6 +79,7 @@
 		19E63422C276BBEEB57F16B5 /* PracticeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeService.swift; sourceTree = "<group>"; };
 		1C7FE3AAB156CD98236158B9 /* AppearanceMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceMigration.swift; sourceTree = "<group>"; };
 		1C190162D36141780DAD0FA6 /* RemindersListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemindersListView.swift; sourceTree = "<group>"; };
+		5C2E0F1A9D3B4A7E8F60A1B3 /* ScreenshotMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotMode.swift; sourceTree = "<group>"; };
 		1F9D17766C4B86AEB98B5171 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		22DF280CCF04D4E665D7699B /* LotusProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotusProgressView.swift; sourceTree = "<group>"; };
 		2809C4E4DEC6818AB1C702D6 /* HapticService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticService.swift; sourceTree = "<group>"; };
@@ -265,6 +267,7 @@
 			children = (
 				1F9D17766C4B86AEB98B5171 /* Constants.swift */,
 				C1B00B6792607857459062B1 /* L10n.swift */,
+				5C2E0F1A9D3B4A7E8F60A1B3 /* ScreenshotMode.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -619,6 +622,7 @@
 				109E14C4721B0DE0F3D323B7 /* AddPracticeView.swift in Sources */,
 				3C4F8BAB81ECAF8D67AE9C05 /* Color+Extensions.swift in Sources */,
 				2E0A833861C3A32ECD5D2ED4 /* Constants.swift in Sources */,
+				5C2E0F1A9D3B4A7E8F60A1B2 /* ScreenshotMode.swift in Sources */,
 				272D2EFAB9E360CCBBD591D3 /* ContentView.swift in Sources */,
 				3BC666BC06431341A918515F /* CounterView.swift in Sources */,
 				5398C5D18072AD407483162E /* Date+Extensions.swift in Sources */,
@@ -768,7 +772,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_LANGUAGE = en;
 				DEVELOPMENT_TEAM = JMMW48F6X4;
@@ -789,7 +793,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.01;
+				MARKETING_VERSION = 1.02;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -853,7 +857,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_LANGUAGE = en;
 				DEVELOPMENT_TEAM = JMMW48F6X4;
@@ -868,7 +872,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.01;
+				MARKETING_VERSION = 1.02;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
