@@ -20,7 +20,13 @@ struct NyndroApp: App {
             Reminder.self,
             UserSettings.self
         ])
-        
+
+        #if DEBUG
+        if ScreenshotMode.isActive {
+            return ScreenshotMode.makeContainer(schema: schema)
+        }
+        #endif
+
         let modelConfiguration = ModelConfiguration(
             schema: schema,
             isStoredInMemoryOnly: false,
