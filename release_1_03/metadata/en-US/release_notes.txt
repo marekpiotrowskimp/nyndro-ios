@@ -1,0 +1,7 @@
+• More realistic completion dates: days without practice now count towards your pace, so predicted dates may be later than before
+• Interrupted counter sessions are no longer lost: resume or discard them the next time you open the counter
+• Discarding a session now leaves your progress unchanged
+• Tapping a reminder opens its practice
+• Reminders stay in step with your practices, also after importing data
+• Corrected current and best practice streaks
+• Edit a practice straight from the menu shown when you touch and hold it
