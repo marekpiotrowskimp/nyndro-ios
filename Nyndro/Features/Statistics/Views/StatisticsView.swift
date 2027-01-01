@@ -312,49 +312,10 @@ struct StatisticsView: View {
         return Double(thisWeekTotal - lastWeekTotal) / Double(lastWeekTotal) * 100
     }
     
-    private func calculateStreak(for practice: Practice) -> (current: Int, best: Int) {
-        let calendar = Calendar.current
-        var currentStreak = 0
-        var bestStreak = 0
-        var tempStreak = 0
-        
-        let sortedDates = Set(practice.history
-            .filter { $0.repetitionAdded > 0 }
-            .map { calendar.startOfDay(for: $0.practiceDate) })
-            .sorted(by: >)
-        
-        guard !sortedDates.isEmpty else { return (0, 0) }
-        
-        // Check current streak
-        var checkDate = calendar.startOfDay(for: Date())
-        for date in sortedDates {
-            if date == checkDate {
-                currentStreak += 1
-                checkDate = calendar.date(byAdding: .day, value: -1, to: checkDate) ?? checkDate
-            } else if date < checkDate {
-                break
-            }
-        }
-        
-        // Calculate best streak
-        var previousDate: Date?
-        for date in sortedDates.reversed() {
-            if let prev = previousDate {
-                let daysDiff = calendar.dateComponents([.day], from: prev, to: date).day ?? 0
-                if daysDiff == 1 {
-                    tempStreak += 1
-                } else {
-                    bestStreak = max(bestStreak, tempStreak)
-                    tempStreak = 1
-                }
-            } else {
-                tempStreak = 1
-            }
-            previousDate = date
-        }
-        bestStreak = max(bestStreak, tempStreak)
-        
-        return (currentStreak, bestStreak)
+    private func calculateStreak(for practice: Practice) -> Streak {
+        StreakCalculator().streak(
+            practiceDates: practice.history.filter { $0.repetitionAdded > 0 }.map(\.practiceDate)
+        )
     }
 }
 
