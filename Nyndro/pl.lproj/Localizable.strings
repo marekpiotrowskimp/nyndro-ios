@@ -72,6 +72,8 @@
 "counter.custom_value" = "Własna wartość";
 "counter.custom" = "Własna";
 "counter.default" = "Domyślna";
+"counter.resume.title" = "Wznowić sesję?";
+"counter.resume.message" = "Ostatnia sesja została przerwana. Niezapisane powtórzenia: %@.";
 "counter.exit.title" = "Zakończyć sesję?";
 "counter.exit.message" = "Masz %@ powtórzeń w tej sesji. Czy chcesz je zapisać?";
 "counter.save_exit" = "Zapisz i wyjdź";

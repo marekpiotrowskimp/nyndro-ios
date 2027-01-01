@@ -72,6 +72,8 @@
 "counter.custom_value" = "Benutzerdefinierter Wert";
 "counter.custom" = "Benutzerdefiniert";
 "counter.default" = "Standard";
+"counter.resume.title" = "Sitzung fortsetzen?";
+"counter.resume.message" = "Deine letzte Sitzung wurde unterbrochen. Noch nicht gespeicherte Wiederholungen: %@.";
 "counter.exit.title" = "Sitzung beenden?";
 "counter.exit.message" = "Du hast %@ Wiederholungen in dieser Sitzung. Möchtest du sie speichern?";
 "counter.save_exit" = "Speichern & Beenden";

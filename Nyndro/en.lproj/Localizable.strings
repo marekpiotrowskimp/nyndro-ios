@@ -72,6 +72,8 @@
 "counter.custom_value" = "Custom Value";
 "counter.custom" = "Custom";
 "counter.default" = "Default";
+"counter.resume.title" = "Resume Session?";
+"counter.resume.message" = "Your last session was interrupted. Repetitions not saved yet: %@.";
 "counter.exit.title" = "End Session?";
 "counter.exit.message" = "You have %@ repetitions in this session. Would you like to save them?";
 "counter.save_exit" = "Save & Exit";
