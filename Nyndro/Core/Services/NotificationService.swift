@@ -256,20 +256,11 @@ class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
         // Handle navigation to practice if needed
         if let practiceIdString = userInfo["practiceId"] as? String,
            let practiceId = UUID(uuidString: practiceIdString) {
-            // Post notification to navigate to practice
-            NotificationCenter.default.post(
-                name: .navigateToPractice,
-                object: nil,
-                userInfo: ["practiceId": practiceId]
-            )
+            Task { @MainActor in
+                PracticeNavigator.shared.requestedPracticeID = practiceId
+            }
         }
         
         completionHandler()
     }
-}
-
-// MARK: - Notification Names
-
-extension Notification.Name {
-    static let navigateToPractice = Notification.Name("navigateToPractice")
 }

@@ -13,6 +13,7 @@ struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Query private var settings: [UserSettings]
     
+    @ObservedObject private var navigator = PracticeNavigator.shared
     @State private var selectedTab: Tab = .practices
     
     // MARK: - Tabs
@@ -69,6 +70,11 @@ struct ContentView: View {
                 selectedTab = tab
             }
             #endif
+        }
+        .onChange(of: navigator.requestedPracticeID, initial: true) { _, practiceID in
+            if practiceID != nil {
+                selectedTab = .practices
+            }
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active {

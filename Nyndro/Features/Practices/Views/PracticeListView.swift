@@ -13,15 +13,15 @@ struct PracticeListView: View {
     @Query(filter: #Predicate<Practice> { $0.isActive }, sort: \Practice.order)
     private var practices: [Practice]
     
+    @ObservedObject private var navigator = PracticeNavigator.shared
+    @State private var path: [Practice] = []
+    @State private var practiceToEdit: Practice?
     @State private var showingAddPractice = false
     @State private var practiceToDelete: Practice?
     @State private var showingDeleteConfirmation = false
-    #if DEBUG
-    @State private var screenshotPractice: Practice?
-    #endif
     
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ZStack {
                 Color.theme.background
                     .ignoresSafeArea()
@@ -43,13 +43,21 @@ struct PracticeListView: View {
             .sheet(isPresented: $showingAddPractice) {
                 AddPracticeView()
             }
-            #if DEBUG
-            .navigationDestination(item: $screenshotPractice) { practice in
-                PracticeDetailView(practice: practice)
+            .sheet(item: $practiceToEdit) { practice in
+                EditPracticeSheet(practice: practice)
             }
+            .navigationDestination(for: Practice.self) { practice in
+                PracticeDetailView(practice: practice)
+                    // Without its own identity, an open counter would move its session to the other practice
+                    .id(practice.id)
+            }
+            .onChange(of: navigator.requestedPracticeID, initial: true) {
+                openRequestedPractice()
+            }
+            #if DEBUG
             .onAppear {
-                if ScreenshotMode.isActive, ["detail", "counter"].contains(ScreenshotMode.screen) {
-                    screenshotPractice = practices.first { $0.order == ScreenshotMode.featuredPracticeOrder }
+                if ScreenshotMode.isActive, ["detail", "counter"].contains(ScreenshotMode.screen), path.isEmpty {
+                    path = practices.filter { $0.order == ScreenshotMode.featuredPracticeOrder }
                 }
             }
             #endif
@@ -72,13 +80,13 @@ struct PracticeListView: View {
         ScrollView {
             LazyVStack(spacing: Spacing.listSpacing) {
                 ForEach(practices) { practice in
-                    NavigationLink(destination: PracticeDetailView(practice: practice)) {
+                    NavigationLink(value: practice) {
                         PracticeCardView(practice: practice)
                     }
                     .buttonStyle(.plain)
                     .contextMenu {
                         Button(action: {
-                            // Edit action
+                            practiceToEdit = practice
                         }) {
                             Label(L10n.Common.edit, systemImage: "pencil")
                         }
@@ -106,6 +114,17 @@ struct PracticeListView: View {
     }
     
     // MARK: - Actions
+    
+    private func openRequestedPractice() {
+        guard let practiceID = navigator.requestedPracticeID else { return }
+        navigator.requestedPracticeID = nil
+        
+        // The practice may have been deleted after the notification was delivered
+        guard let practice = practices.first(where: { $0.id == practiceID }) else { return }
+        showingAddPractice = false
+        practiceToEdit = nil
+        path = [practice]
+    }
     
     private func deletePractice(_ practice: Practice) {
         practice.isActive = false
