@@ -74,6 +74,65 @@ final class NotificationService: ObservableObject {
         // Cancel existing notification for this reminder
         await cancelReminder(reminder)
         
+        // Schedule notification
+        try await notificationCenter.add(makeRequest(for: reminder))
+    }
+    
+    /// Cancel a scheduled reminder notification
+    func cancelReminder(_ reminder: Reminder) async {
+        notificationCenter.removePendingNotificationRequests(withIdentifiers: [reminder.notificationId])
+    }
+    
+    /// Cancel all scheduled notifications for a practice
+    func cancelAllReminders(for practice: Practice) {
+        let identifiers = practice.reminders.map { $0.notificationId }
+        notificationCenter.removePendingNotificationRequests(withIdentifiers: identifiers)
+    }
+    
+    /// Make pending notifications match the stored reminders.
+    /// Never asks for permission, so it is safe to call whenever the app becomes active.
+    func syncReminders(from modelContext: ModelContext) async {
+        await checkAuthorizationStatus()
+        guard isAuthorized,
+              let reminders = try? remindersToSchedule(in: modelContext) else { return }
+        
+        // No suspension points below: a reminder deleted meanwhile must not be scheduled again
+        notificationCenter.removeAllPendingNotificationRequests()
+        for reminder in reminders {
+            notificationCenter.add(makeRequest(for: reminder)) { error in
+                if let error {
+                    print("Failed to schedule reminder: \(error)")
+                }
+            }
+        }
+    }
+    
+    /// Active reminders of active practices that can still fire
+    func remindersToSchedule(in modelContext: ModelContext, now: Date = Date()) throws -> [Reminder] {
+        let descriptor = FetchDescriptor<Reminder>(
+            predicate: #Predicate { $0.isActive }
+        )
+        return try modelContext.fetch(descriptor).filter { reminder in
+            guard reminder.practice?.isActive == true else { return false }
+            return reminder.repeatType != .none || reminder.scheduledDate > now
+        }
+    }
+    
+    // MARK: - Notification Management
+    
+    /// Remove all pending notifications
+    func removeAllPendingNotifications() {
+        notificationCenter.removeAllPendingNotificationRequests()
+    }
+    
+    /// Clear badge count
+    func clearBadge() async {
+        try? await notificationCenter.setBadgeCount(0)
+    }
+    
+    // MARK: - Private Methods
+    
+    private func makeRequest(for reminder: Reminder) -> UNNotificationRequest {
         // Create notification content
         let content = UNMutableNotificationContent()
         content.title = L10n.App.name
@@ -94,53 +153,12 @@ final class NotificationService: ObservableObject {
         let trigger = createTrigger(for: reminder)
         
         // Create request
-        let request = UNNotificationRequest(
+        return UNNotificationRequest(
             identifier: reminder.notificationId,
             content: content,
             trigger: trigger
         )
-        
-        // Schedule notification
-        try await notificationCenter.add(request)
     }
-    
-    /// Cancel a scheduled reminder notification
-    func cancelReminder(_ reminder: Reminder) async {
-        notificationCenter.removePendingNotificationRequests(withIdentifiers: [reminder.notificationId])
-    }
-    
-    /// Cancel all scheduled notifications for a practice
-    func cancelAllReminders(for practice: Practice) async {
-        let identifiers = practice.reminders.map { $0.notificationId }
-        notificationCenter.removePendingNotificationRequests(withIdentifiers: identifiers)
-    }
-    
-    /// Reschedule all active reminders
-    func rescheduleAllReminders(from modelContext: ModelContext) async {
-        let descriptor = FetchDescriptor<Reminder>(
-            predicate: #Predicate { $0.isActive }
-        )
-        
-        guard let reminders = try? modelContext.fetch(descriptor) else { return }
-        
-        for reminder in reminders {
-            try? await scheduleReminder(reminder)
-        }
-    }
-    
-    // MARK: - Notification Management
-    
-    /// Remove all pending notifications
-    func removeAllPendingNotifications() {
-        notificationCenter.removeAllPendingNotificationRequests()
-    }
-    
-    /// Clear badge count
-    func clearBadge() async {
-        try? await notificationCenter.setBadgeCount(0)
-    }
-    
-    // MARK: - Private Methods
     
     private func createReminderBody(for reminder: Reminder) -> String {
         if let practice = reminder.practice {
@@ -223,8 +241,8 @@ class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
         willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
-        // Show notification even when app is in foreground
-        completionHandler([.banner, .sound, .badge])
+        // No badge: the user is already in the app, so nothing would clear it
+        completionHandler([.banner, .list, .sound])
     }
     
     // Handle notification tap
