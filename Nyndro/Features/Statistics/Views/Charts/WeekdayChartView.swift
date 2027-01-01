@@ -150,13 +150,6 @@ struct WeekdayStats: Identifiable {
         let symbols = formatter.shortWeekdaySymbols ?? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
         return symbols[(weekday - 1) % 7]
     }
-    
-    var fullName: String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale.current
-        let symbols = formatter.weekdaySymbols ?? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-        return symbols[(weekday - 1) % 7]
-    }
 }
 
 // MARK: - Preview

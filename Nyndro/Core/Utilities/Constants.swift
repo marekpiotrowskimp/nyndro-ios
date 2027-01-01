@@ -29,65 +29,20 @@ enum Constants {
     
     // MARK: - Statistics
     
-    /// Days without practice before reset (6 months)
-    static let statisticsResetThresholdDays: Int = 180
-    
     /// Minimum days for reliable prediction
     static let minimumDaysForPrediction: Int = 7
     
-    /// Days for weighted average calculation
-    static let weightedAverageDays: Int = 30
-    
-    // MARK: - Milestones
-    
-    /// Streak day milestones
-    static let streakMilestones: [Int] = [7, 21, 30, 100, 365]
-    
-    /// Progress percentage milestones
-    static let progressMilestones: [Int] = [25, 50, 75, 90, 100]
-    
-    // MARK: - Notifications
-    
-    /// Default reminder check interval (seconds)
-    static let reminderCheckInterval: TimeInterval = 60
-    
-    /// Notification category identifier
-    static let notificationCategoryId = "NYNDRO_REMINDER"
-    
     // MARK: - UI
-    
-    /// Maximum practices to show on home screen
-    static let maxPracticesOnHome: Int = 10
     
     /// Animation durations
     enum Animation {
         static let fast: Double = 0.2
-        static let normal: Double = 0.3
-        static let slow: Double = 0.5
-        static let celebration: Double = 1.0
     }
     
     // MARK: - Export/Import
     
     /// Export file version
     static let exportVersion = "1.0"
-    
-    /// Export file extension
-    static let jsonExtension = "json"
-    static let csvExtension = "csv"
-    
-    /// Export UTI types
-    static let jsonUTI = "public.json"
-    static let csvUTI = "public.comma-separated-values-text"
-    
-    // MARK: - Storage Keys
-    
-    enum StorageKeys {
-        static let hasCompletedOnboarding = "hasCompletedOnboarding"
-        static let lastSyncDate = "lastSyncDate"
-        static let appVersion = "appVersion"
-    }
-    
 }
 
 // MARK: - Predefined Practice Data

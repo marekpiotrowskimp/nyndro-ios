@@ -51,10 +51,6 @@ final class Practice {
             .practiceDate
     }
     
-    var isCompleted: Bool {
-        progress >= maxRepetition
-    }
-    
     var remaining: Int {
         max(0, maxRepetition - progress)
     }

@@ -130,11 +130,6 @@ final class NotificationService: ObservableObject {
     
     // MARK: - Notification Management
     
-    /// Get all pending notification requests
-    func getPendingNotifications() async -> [UNNotificationRequest] {
-        await notificationCenter.pendingNotificationRequests()
-    }
-    
     /// Remove all pending notifications
     func removeAllPendingNotifications() {
         notificationCenter.removeAllPendingNotificationRequests()

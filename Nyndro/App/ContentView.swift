@@ -48,14 +48,6 @@ struct ContentView: View {
             }
         }
         
-        var isSystemImage: Bool {
-            switch self {
-            case .practices:
-                return false
-            default:
-                return true
-            }
-        }
     }
     
     // MARK: - Body

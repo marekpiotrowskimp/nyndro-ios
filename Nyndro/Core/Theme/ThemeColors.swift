@@ -31,12 +31,6 @@ struct ThemeColors {
         darkHex: "#2A2431"
     )
     
-    /// Tertiary background
-    static let tertiaryBackground = Color(
-        lightHex: "#E5DAC6",
-        darkHex: "#362F3D"
-    )
-    
     // MARK: - Text
     
     /// Primary text color
@@ -69,12 +63,6 @@ struct ThemeColors {
     static let accentSecondary = Color(
         lightHex: "#A9822F",
         darkHex: "#D9B865"
-    )
-    
-    /// Monastic maroon - used sparingly for ritual accents
-    static let maroon = Color(
-        lightHex: "#7A2430",
-        darkHex: "#C2535F"
     )
     
     // MARK: - Semantic Colors
@@ -111,24 +99,6 @@ struct ThemeColors {
         darkHex: "#332D3A"
     )
     
-    /// Lotus water background
-    static let lotusWater = Color(
-        lightHex: "#EAF0EE",
-        darkHex: "#1A2230"
-    )
-    
-    /// Lotus stem color
-    static let lotusStem = Color(
-        lightHex: "#5E7F4A",
-        darkHex: "#7FA36A"
-    )
-    
-    /// Lotus leaf color
-    static let lotusLeaf = Color(
-        lightHex: "#6B8C55",
-        darkHex: "#8FB477"
-    )
-    
     // MARK: - Mala Specific
     
     /// Mala bead empty
@@ -137,30 +107,12 @@ struct ThemeColors {
         darkHex: "#3A3440"
     )
     
-    /// Mala guru bead color
-    static let malaGuruBead = Color(
-        lightHex: "#8B4513",
-        darkHex: "#A0522D"
-    )
-    
-    /// Mala string color
-    static let malaString = Color(
-        lightHex: "#8B4513",
-        darkHex: "#A0522D"
-    )
-    
     // MARK: - Dividers & Borders
     
     /// Divider line
     static let divider = Color(
         lightHex: "#E4D9C6",
         darkHex: "#2F2A36"
-    )
-    
-    /// Border color
-    static let border = Color(
-        lightHex: "#D8CBB4",
-        darkHex: "#3E3746"
     )
     
     /// Hairline gold border around cards

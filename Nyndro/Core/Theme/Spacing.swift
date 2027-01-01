@@ -34,9 +34,6 @@ struct Spacing {
     /// 32pt
     static let xxl: CGFloat = 32
     
-    /// 40pt
-    static let xxxl: CGFloat = 40
-    
     /// 48pt
     static let huge: CGFloat = 48
     
@@ -63,26 +60,8 @@ struct Spacing {
     /// List item spacing
     static let listSpacing: CGFloat = 12
     
-    /// Section spacing
-    static let sectionSpacing: CGFloat = 24
-    
-    /// Icon size small
-    static let iconSmall: CGFloat = 16
-    
-    /// Icon size medium
-    static let iconMedium: CGFloat = 24
-    
-    /// Icon size large
-    static let iconLarge: CGFloat = 32
-    
-    /// Icon size extra large
-    static let iconXLarge: CGFloat = 48
-    
     /// Progress bar height
     static let progressBarHeight: CGFloat = 8
-    
-    /// Progress bar height large
-    static let progressBarHeightLarge: CGFloat = 12
 }
 
 // MARK: - EdgeInsets Helpers
@@ -94,14 +73,6 @@ extension EdgeInsets {
         leading: Spacing.screenHorizontal,
         bottom: Spacing.screenVertical,
         trailing: Spacing.screenHorizontal
-    )
-    
-    /// Card padding insets
-    static let card = EdgeInsets(
-        top: Spacing.cardPadding,
-        leading: Spacing.cardPadding,
-        bottom: Spacing.cardPadding,
-        trailing: Spacing.cardPadding
     )
     
     /// Horizontal only insets

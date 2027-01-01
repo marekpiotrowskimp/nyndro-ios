@@ -83,11 +83,6 @@ enum ProgressBarStyle: String, Codable, CaseIterable {
         }
     }
     
-    /// Returns true if the icon is an SF Symbol (contains "."), false for asset images
-    var isSystemIcon: Bool {
-        icon.contains(".")
-    }
-    
     var description: String {
         switch self {
         case .lotus:

@@ -96,15 +96,6 @@ final class ExportService: ObservableObject {
         return try encoder.encode(exportData)
     }
     
-    /// Export all data as JSON string
-    func exportToJSONString() throws -> String {
-        let data = try exportToJSON()
-        guard let string = String(data: data, encoding: .utf8) else {
-            throw ExportError.encodingFailed
-        }
-        return string
-    }
-    
     // MARK: - CSV Export
     
     /// Export history data as CSV
@@ -131,25 +122,6 @@ final class ExportService: ObservableObject {
             let duration = entry.sessionDuration.map { String(format: "%.0f", $0) } ?? ""
             
             csv += "\(date),\(time),\"\(practiceName)\",\(entry.repetitionAdded),\(entry.progressSnapshot),\"\(note)\",\(duration)\n"
-        }
-        
-        return csv
-    }
-    
-    /// Export practices summary as CSV
-    func exportPracticesToCSV() throws -> String {
-        let practices = try fetchPractices()
-        
-        var csv = "Name,Progress,Goal,Percentage,Default Repetition,Color,Active,Predefined,Created\n"
-        
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy-MM-dd"
-        
-        for practice in practices.sorted(by: { $0.order < $1.order }) {
-            let date = dateFormatter.string(from: practice.createdAt)
-            let percentage = String(format: "%.2f", practice.progressPercentage * 100)
-            
-            csv += "\"\(practice.name)\",\(practice.progress),\(practice.maxRepetition),\(percentage)%,\(practice.defaultRepetition),\(practice.colorId),\(practice.isActive),\(practice.isPredefined),\(date)\n"
         }
         
         return csv
@@ -293,17 +265,6 @@ enum ExportFormat: String, CaseIterable {
         switch self {
         case .json: return "JSON"
         case .csv: return "CSV"
-        }
-    }
-    
-    var fileExtension: String {
-        rawValue
-    }
-    
-    var mimeType: String {
-        switch self {
-        case .json: return "application/json"
-        case .csv: return "text/csv"
         }
     }
 }

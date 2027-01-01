@@ -125,17 +125,6 @@ struct PracticeColors {
         "chenrezig",
         "custom"
     ]
-    
-    static let allColors: [(id: String, color: PracticeColor)] = [
-        ("refuge", refuge),
-        ("bodhicitta", bodhicitta),
-        ("vajrasattva", vajrasattva),
-        ("amitabha", amitabha),
-        ("mandala", mandala),
-        ("guru_yoga", guruYoga),
-        ("chenrezig", chenrezig),
-        ("custom", custom)
-    ]
 }
 
 // MARK: - Practice Extension for Color

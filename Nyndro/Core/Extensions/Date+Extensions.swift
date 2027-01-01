@@ -16,22 +16,10 @@ extension Date {
         Calendar.current.startOfDay(for: self)
     }
     
-    /// Get end of the day (23:59:59)
-    var endOfDay: Date {
-        var components = DateComponents()
-        components.day = 1
-        components.second = -1
-        return Calendar.current.date(byAdding: components, to: startOfDay) ?? self
-    }
-    
     // MARK: - Components
     
     var dayOfWeek: Int {
         Calendar.current.component(.weekday, from: self)
-    }
-    
-    var dayOfMonth: Int {
-        Calendar.current.component(.day, from: self)
     }
     
     var month: Int {
@@ -63,19 +51,9 @@ extension Date {
         Calendar.current.isDate(self, equalTo: Date(), toGranularity: .weekOfYear)
     }
     
-    /// Check if date is in the current month
-    var isThisMonth: Bool {
-        Calendar.current.isDate(self, equalTo: Date(), toGranularity: .month)
-    }
-    
     /// Check if date is in the current year
     var isThisYear: Bool {
         Calendar.current.isDate(self, equalTo: Date(), toGranularity: .year)
-    }
-    
-    /// Check if two dates are on the same day
-    func isSameDay(as other: Date) -> Bool {
-        Calendar.current.isDate(self, inSameDayAs: other)
     }
     
     // MARK: - Date Math
@@ -87,19 +65,9 @@ extension Date {
         return components.day ?? 0
     }
     
-    /// Days ago from now
-    var daysAgo: Int {
-        Date().days(from: self)
-    }
-    
     /// Add days to date
     func addingDays(_ days: Int) -> Date {
         Calendar.current.date(byAdding: .day, value: days, to: self) ?? self
-    }
-    
-    /// Add months to date
-    func addingMonths(_ months: Int) -> Date {
-        Calendar.current.date(byAdding: .month, value: months, to: self) ?? self
     }
     
     // MARK: - Formatting
@@ -117,16 +85,6 @@ extension Date {
         } else {
             return formatted(.dateTime.year().month(.abbreviated).day())
         }
-    }
-    
-    /// Short date string
-    var shortString: String {
-        formatted(date: .abbreviated, time: .omitted)
-    }
-    
-    /// Time only string
-    var timeString: String {
-        formatted(date: .omitted, time: .shortened)
     }
 }
 
