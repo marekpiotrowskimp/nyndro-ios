@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import UserNotifications
 
 @main
 struct NyndroApp: App {
@@ -39,6 +40,12 @@ struct NyndroApp: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
+    
+    // MARK: - Initialization
+    
+    init() {
+        UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
+    }
     
     // MARK: - Body
     

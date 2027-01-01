@@ -21,6 +21,7 @@
 		3BC666BC06431341A918515F /* CounterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04C7147DBF02019793C8B990 /* CounterView.swift */; };
 		3C4F8BAB81ECAF8D67AE9C05 /* Color+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4697292F60C26120978E9CB3 /* Color+Extensions.swift */; };
 		4458019D8CEDAEA6F28ED92F /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB4D1779C4241128B6626111 /* LocalizationTests.swift */; };
+		7A1D3C5E9F2B4860A1C3E5D7 /* ReminderSchedulingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1D3C5E9F2B4860A1C3E5D8 /* ReminderSchedulingTests.swift */; };
 		502E4F774688779517AB3AC5 /* Reminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = E64E6EDF3357486B69A348AD /* Reminder.swift */; };
 		5398C5D18072AD407483162E /* Date+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A16A9AAD25AB0DBA2D39EDB0 /* Date+Extensions.swift */; };
 		F8719DC70BD2BAFA45EBAA2F /* AppearanceMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C7FE3AAB156CD98236158B9 /* AppearanceMigration.swift */; };
@@ -118,6 +119,7 @@
 		E14A6D60C89904F95E47E779 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		E64E6EDF3357486B69A348AD /* Reminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminder.swift; sourceTree = "<group>"; };
 		EB4D1779C4241128B6626111 /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
+		7A1D3C5E9F2B4860A1C3E5D8 /* ReminderSchedulingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderSchedulingTests.swift; sourceTree = "<group>"; };
 		F43E247452A6EE6FE8A08D00 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		F699561936388A75598AFD99 /* PracticeIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeIconView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -157,6 +159,7 @@
 			isa = PBXGroup;
 			children = (
 				EB4D1779C4241128B6626111 /* LocalizationTests.swift */,
+				7A1D3C5E9F2B4860A1C3E5D8 /* ReminderSchedulingTests.swift */,
 			);
 			path = NyndroTests;
 			sourceTree = "<group>";
@@ -606,6 +609,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4458019D8CEDAEA6F28ED92F /* LocalizationTests.swift in Sources */,
+				7A1D3C5E9F2B4860A1C3E5D7 /* ReminderSchedulingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

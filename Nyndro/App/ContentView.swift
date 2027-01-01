@@ -10,6 +10,7 @@ import SwiftData
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
     @Query private var settings: [UserSettings]
     
     @State private var selectedTab: Tab = .practices
@@ -69,6 +70,11 @@ struct ContentView: View {
             }
             #endif
         }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active {
+                refreshNotifications()
+            }
+        }
     }
     
     // MARK: - Main Tab View
@@ -107,6 +113,18 @@ struct ContentView: View {
     private var shouldShowOnboarding: Bool {
         guard let userSettings = settings.first else { return true }
         return !userSettings.hasCompletedOnboarding
+    }
+    
+    private func refreshNotifications() {
+        #if DEBUG
+        // The demo store must not replace reminders scheduled from real data
+        if ScreenshotMode.isActive { return }
+        #endif
+        
+        Task {
+            await NotificationService.shared.clearBadge()
+            await NotificationService.shared.syncReminders(from: modelContext)
+        }
     }
     
     private func ensureSettingsExist() {

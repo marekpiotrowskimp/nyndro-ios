@@ -109,6 +109,7 @@ struct PracticeListView: View {
     
     private func deletePractice(_ practice: Practice) {
         practice.isActive = false
+        NotificationService.shared.cancelAllReminders(for: practice)
         try? modelContext.save()
     }
 }

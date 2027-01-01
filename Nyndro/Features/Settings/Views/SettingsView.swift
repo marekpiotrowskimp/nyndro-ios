@@ -355,6 +355,13 @@ struct SettingsView: View {
                     importFileData = nil
                     showingImportResult = true
                 }
+                
+                // Ask for permission only when the import brought reminders that need it
+                let notifications = NotificationService.shared
+                if let reminders = try? notifications.remindersToSchedule(in: modelContext), !reminders.isEmpty {
+                    _ = await notifications.requestAuthorization()
+                }
+                await notifications.syncReminders(from: modelContext)
             } catch {
                 await MainActor.run {
                     importError = error.localizedDescription
