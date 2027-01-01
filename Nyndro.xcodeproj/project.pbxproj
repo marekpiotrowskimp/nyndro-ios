@@ -34,6 +34,7 @@
 		5FD81EF3360CA4ABFA05F8F8 /* Sounds in Resources */ = {isa = PBXBuildFile; fileRef = C35DBB4F54B9D7820BD62549 /* Sounds */; };
 		62BABD697AEF2D2F64959850 /* UserSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34295560168137E3F3595BC1 /* UserSettings.swift */; };
 		65AD9ACE64B9E88C91B034C7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DDED5210DBBDACFEB00EF041 /* Assets.xcassets */; };
+		7A1D3C5E9F2B4860A1C3E5E7 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7A1D3C5E9F2B4860A1C3E5E8 /* PrivacyInfo.xcprivacy */; };
 		772247543C67632A4E65EFF3 /* MonthlyChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 377ACB98C2C88B59824ED7E2 /* MonthlyChartView.swift */; };
 		794A01C2E86F0F969D4BD04A /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44C39ED8D70CAC49E21D786C /* StatisticsView.swift */; };
 		7CC3A716ACBC6267F06E5357 /* Milestone.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2E3455DCF875E7F9A62E142 /* Milestone.swift */; };
@@ -126,6 +127,7 @@
 		C35DBB4F54B9D7820BD62549 /* Sounds */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Sounds; path = Nyndro/Resources/Sounds; sourceTree = SOURCE_ROOT; };
 		D315811866E8AADE51B3660C /* ThemeColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeColors.swift; sourceTree = "<group>"; };
 		DDED5210DBBDACFEB00EF041 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7A1D3C5E9F2B4860A1C3E5E8 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		E04DFA5CD9EE226B67675D8C /* HistoryEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryEntry.swift; sourceTree = "<group>"; };
 		E14A6D60C89904F95E47E779 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		E64E6EDF3357486B69A348AD /* Reminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminder.swift; sourceTree = "<group>"; };
@@ -385,6 +387,7 @@
 			isa = PBXGroup;
 			children = (
 				DDED5210DBBDACFEB00EF041 /* Assets.xcassets */,
+				7A1D3C5E9F2B4860A1C3E5E8 /* PrivacyInfo.xcprivacy */,
 				1680978F4E2BF5093102131E /* PredefinedPractices.json */,
 			);
 			name = Resources;
@@ -594,6 +597,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				65AD9ACE64B9E88C91B034C7 /* Assets.xcassets in Resources */,
+				7A1D3C5E9F2B4860A1C3E5E7 /* PrivacyInfo.xcprivacy in Resources */,
 				AB77AE098DF64CAEB0262C26 /* Localizable.strings in Resources */,
 				80F677576F4DC0771FF6A379 /* PredefinedPractices.json in Resources */,
 				5FD81EF3360CA4ABFA05F8F8 /* Sounds in Resources */,
@@ -743,6 +747,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Nyndro;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -917,6 +922,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Nyndro;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
