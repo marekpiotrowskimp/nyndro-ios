@@ -145,6 +145,11 @@ enum L10n {
             static let confirm = "counter.dedication.confirm".localized(default: "May it be so")
         }
         
+        enum Resume {
+            static let title = "counter.resume.title".localized(default: "Resume Session?")
+            static let message = "counter.resume.message".localized(default: "Your last session was interrupted. Repetitions not saved yet: %@.")
+        }
+        
         enum Exit {
             static let title = "counter.exit.title".localized(default: "End Session?")
             static let message = "counter.exit.message".localized(default: "You have %@ repetitions in this session. Would you like to save them?")

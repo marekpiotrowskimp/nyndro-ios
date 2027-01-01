@@ -104,6 +104,8 @@ final class LocalizationTests: XCTestCase {
         "counter.discard",
         "counter.milestone",
         "counter.repetitions",
+        "counter.resume.title",
+        "counter.resume.message",
         "counter.exit.title",
         "counter.exit.message",
         

@@ -17,11 +17,15 @@ struct CounterView: View {
     
     @State private var sessionCount: Int = 0
     @State private var sessionStartTime: Date = Date()
+    @State private var resumedDuration: TimeInterval = 0
+    @State private var showingResumeQuestion = false
     @State private var showingExitConfirmation = false
     @State private var tapIncrement: Int = 1
     @State private var showingIncrementPicker = false
     @State private var currentMilestone: MilestoneAchievement?
     @State private var showingDedication = false
+    
+    private let sessionStore = CounterSessionStore()
     
     /// Beads on a traditional mala
     private let malaBeadCount = 108
@@ -32,6 +36,20 @@ struct CounterView: View {
     /// The counter background is always dark, so use the practice color's dark-mode variant for contrast
     private var glowColor: Color {
         practice.practiceColor.dark
+    }
+    
+    /// Progress with this session included. The practice itself changes only when the session is saved.
+    private var displayedProgress: Int {
+        showingDedication ? practice.progress : practice.progress + sessionCount
+    }
+    
+    private var displayedProgressFraction: Double {
+        guard practice.maxRepetition > 0 else { return 0 }
+        return min(Double(displayedProgress) / Double(practice.maxRepetition), 1)
+    }
+    
+    private var sessionDuration: TimeInterval {
+        resumedDuration + Date().timeIntervalSince(sessionStartTime)
     }
     
     private var userSettings: UserSettings {
@@ -87,12 +105,24 @@ struct CounterView: View {
         .onAppear {
             applyScreenSettings()
             tapIncrement = practice.defaultRepetition
+            resumeUnfinishedSession()
             #if DEBUG
             if ScreenshotMode.isActive { sessionCount = 72 }
             #endif
         }
         .onDisappear {
             resetScreenSettings()
+        }
+        .alert(L10n.Counter.Resume.title, isPresented: $showingResumeQuestion) {
+            Button(L10n.Common.continue) {
+                sessionStartTime = Date()
+            }
+            
+            Button(L10n.Counter.discard, role: .destructive) {
+                startNewSession()
+            }
+        } message: {
+            Text(String(format: L10n.Counter.Resume.message, "\(sessionCount)"))
         }
         .confirmationDialog(
             L10n.Counter.Exit.title,
@@ -198,13 +228,13 @@ struct CounterView: View {
                 
                 VStack(spacing: Spacing.xs) {
                     // Total progress
-                    Text(practice.progress.formatted())
+                    Text(displayedProgress.formatted())
                         .font(.system(size: 52, weight: .light, design: .serif))
                         .foregroundColor(textColor)
                         .minimumScaleFactor(0.6)
                         .lineLimit(1)
                         .contentTransition(.numericText())
-                        .animation(.spring(response: 0.3), value: practice.progress)
+                        .animation(.spring(response: 0.3), value: displayedProgress)
                     
                     Text("/ \(practice.maxRepetition.formatted())")
                         .font(Typography.callout)
@@ -228,8 +258,8 @@ struct CounterView: View {
                     
                     Capsule()
                         .fill(glowColor)
-                        .frame(width: geometry.size.width * practice.progressPercentage)
-                        .animation(.spring(response: 0.3), value: practice.progressPercentage)
+                        .frame(width: geometry.size.width * displayedProgressFraction)
+                        .animation(.spring(response: 0.3), value: displayedProgressFraction)
                 }
             }
             .frame(height: 4)
@@ -283,9 +313,9 @@ struct CounterView: View {
     // MARK: - Actions
     
     private func incrementCounter() {
-        let previousProgress = practice.progress
+        let previousProgress = displayedProgress
         sessionCount += tapIncrement
-        practice.progress += tapIncrement
+        rememberSession()
         
         // Check for milestones
         checkMilestone(previousProgress: previousProgress)
@@ -298,7 +328,7 @@ struct CounterView: View {
     private func decrementCounter() {
         guard sessionCount >= tapIncrement else { return }
         sessionCount -= tapIncrement
-        practice.subtractRepetitions(tapIncrement)
+        rememberSession()
         triggerHaptic()
     }
     
@@ -311,20 +341,9 @@ struct CounterView: View {
     }
     
     private func saveAndExit() {
-        // Create history entry for the session
-        let sessionDuration = Date().timeIntervalSince(sessionStartTime)
-        
-        let entry = HistoryEntry(
-            practice: practice,
-            progressSnapshot: practice.progress,
-            repetitionAdded: sessionCount,
-            practiceDate: Date(),
-            note: nil,
-            sessionDuration: sessionDuration
-        )
-        
-        practice.history.append(entry)
+        _ = practice.addRepetitions(sessionCount, sessionDuration: sessionDuration)
         try? modelContext.save()
+        sessionStore.remove(for: practice.id)
         
         // Close the session by dedicating its merit
         if userSettings.counterSound != .none {
@@ -336,15 +355,32 @@ struct CounterView: View {
     }
     
     private func discardAndExit() {
-        // Taps update progress immediately, so roll back this session's repetitions
-        practice.subtractRepetitions(sessionCount)
-        sessionCount = 0
-        try? modelContext.save()
+        sessionStore.remove(for: practice.id)
         dismiss()
     }
     
+    // MARK: - Unfinished Session
+    
+    private func rememberSession() {
+        sessionStore.save(CounterSession(count: sessionCount, duration: sessionDuration), for: practice.id)
+    }
+    
+    private func resumeUnfinishedSession() {
+        guard let session = sessionStore.session(for: practice.id) else { return }
+        sessionCount = session.count
+        resumedDuration = session.duration
+        showingResumeQuestion = true
+    }
+    
+    private func startNewSession() {
+        sessionStore.remove(for: practice.id)
+        sessionCount = 0
+        resumedDuration = 0
+        sessionStartTime = Date()
+    }
+    
     private func checkMilestone(previousProgress: Int) {
-        let newProgress = practice.progress
+        let newProgress = displayedProgress
         let maxRep = practice.maxRepetition
         
         // Check percentage milestones (25, 50, 75, 90, 100)

@@ -379,6 +379,8 @@ struct SettingsView: View {
         // Cancel all notifications
         NotificationService.shared.removeAllPendingNotifications()
         
+        CounterSessionStore().removeAll()
+        
         // Delete all practices (cascades to history and reminders)
         let practiceDescriptor = FetchDescriptor<Practice>()
         if let practices = try? modelContext.fetch(practiceDescriptor) {
