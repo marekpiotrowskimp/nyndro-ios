@@ -97,12 +97,5 @@ extension Logger {
 
 #if DEBUG
 extension String {
-    /// Check if a localization key exists (DEBUG only)
-    /// Useful for testing and validation
-    var localizationKeyExists: Bool {
-        let bundle = Bundle.main
-        let value = bundle.localizedString(forKey: self, value: "🔑NOT_FOUND🔑", table: nil)
-        return value != "🔑NOT_FOUND🔑"
-    }
 }
 #endif

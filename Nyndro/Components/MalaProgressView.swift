@@ -327,108 +327,6 @@ struct MalaProgressView: View {
     }
 }
 
-// MARK: - Compact Mala View (for cards)
-
-struct CompactMalaView: View {
-    let progress: Double
-    let color: Color
-    
-    private let segments = 27 // Matching main mala view
-    
-    var body: some View {
-        GeometryReader { geometry in
-            let size = min(geometry.size.width, geometry.size.height)
-            let guruSize = size * 0.1
-            let tasselLength = size * 0.12
-            let smallBeadSize = size * 0.03
-            
-            ZStack {
-                // Background track
-                Circle()
-                    .stroke(Color.theme.progressEmpty, lineWidth: size * 0.08)
-                
-                // Progress arc (leave gap at bottom for guru bead)
-                Circle()
-                    .trim(from: 0.042, to: 0.042 + progress * 0.916) // Gap of ~30 degrees
-                    .stroke(
-                        color,
-                        style: StrokeStyle(
-                            lineWidth: size * 0.08,
-                            lineCap: .round
-                        )
-                    )
-                    .rotationEffect(.degrees(-90))
-                
-                // Guru bead at bottom
-                Circle()
-                    .fill(
-                        LinearGradient(
-                            colors: [color.opacity(0.8), color.opacity(0.5)],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                    )
-                    .frame(width: guruSize, height: guruSize)
-                    .shadow(color: color.opacity(0.3), radius: 2)
-                    .offset(y: size * 0.4)
-                
-                // Simplified tassel (2 threads)
-                compactTassel(
-                    size: size,
-                    guruSize: guruSize,
-                    tasselLength: tasselLength,
-                    smallBeadSize: smallBeadSize
-                )
-                
-                // Percentage in center
-                Text("\(Int(progress * 100))%")
-                    .font(.system(size: size * 0.2, weight: .light, design: .serif))
-                    .foregroundColor(color)
-            }
-            .frame(width: size, height: size)
-            .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
-        }
-    }
-    
-    private func compactTassel(
-        size: CGFloat,
-        guruSize: CGFloat,
-        tasselLength: CGFloat,
-        smallBeadSize: CGFloat
-    ) -> some View {
-        let startY = size * 0.4 + guruSize / 2
-        let threadSpacing = size * 0.02
-        
-        return ZStack {
-            // Left thread
-            Path { path in
-                path.move(to: CGPoint(x: -threadSpacing, y: startY))
-                path.addLine(to: CGPoint(x: -threadSpacing, y: startY + tasselLength))
-            }
-            .stroke(color.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
-            
-            // Right thread
-            Path { path in
-                path.move(to: CGPoint(x: threadSpacing, y: startY))
-                path.addLine(to: CGPoint(x: threadSpacing, y: startY + tasselLength))
-            }
-            .stroke(color.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
-            
-            // End beads
-            Circle()
-                .fill(color.opacity(0.7))
-                .frame(width: smallBeadSize, height: smallBeadSize)
-                .offset(x: -threadSpacing, y: startY + tasselLength)
-            
-            Circle()
-                .fill(color.opacity(0.7))
-                .frame(width: smallBeadSize, height: smallBeadSize)
-                .offset(x: threadSpacing, y: startY + tasselLength)
-        }
-        .offset(x: size / 2, y: 0)
-    }
-}
-
 // MARK: - Preview
 
 #Preview("Mala Progress") {
@@ -457,18 +355,6 @@ struct CompactMalaView: View {
         
         MalaProgressView(progress: 0.65, color: .indigo, animate: true)
             .frame(width: 200, height: 200)
-        
-        // Compact views
-        HStack(spacing: 20) {
-            CompactMalaView(progress: 0.3, color: .blue)
-                .frame(width: 60, height: 60)
-            
-            CompactMalaView(progress: 0.7, color: .purple)
-                .frame(width: 60, height: 60)
-            
-            CompactMalaView(progress: 1.0, color: .green)
-                .frame(width: 60, height: 60)
-        }
     }
     .padding()
 }

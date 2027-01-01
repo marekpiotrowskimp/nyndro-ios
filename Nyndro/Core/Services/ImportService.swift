@@ -42,10 +42,6 @@ struct ImportResult {
     let settingsImported: Bool
     let errors: [ImportError]
     
-    var isSuccess: Bool {
-        errors.isEmpty
-    }
-    
     var summary: String {
         var parts: [String] = []
         if practicesImported > 0 {
@@ -166,12 +162,6 @@ final class ImportService: ObservableObject {
             settingsImported: settingsImported,
             errors: errors
         )
-    }
-    
-    /// Import from file URL
-    func importFromFile(_ url: URL, mode: ImportMode) throws -> ImportResult {
-        let data = try Data(contentsOf: url)
-        return try importFromJSON(data, mode: mode)
     }
     
     // MARK: - Private Methods
