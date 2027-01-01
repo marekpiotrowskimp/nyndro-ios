@@ -133,29 +133,26 @@ struct StatisticsView: View {
     private func predictionCard(for practice: Practice) -> some View {
         StatCard(title: L10n.Statistics.prediction) {
             VStack(spacing: Spacing.md) {
-                if practice.history.count >= Constants.minimumDaysForPrediction {
-                    // Calculate predictions
-                    let stats = calculateStatistics(for: practice)
-                    
+                if let prediction = predictCompletion(of: practice) {
                     VStack(spacing: Spacing.sm) {
                         PredictionRow(
                             icon: "sunrise",
                             label: L10n.Statistics.optimistic,
-                            date: stats.optimisticDate,
+                            date: prediction.optimisticDate,
                             color: .theme.success
                         )
                         
                         PredictionRow(
                             icon: "moon.stars",
                             label: L10n.Statistics.mostLikely,
-                            date: stats.mostLikelyDate,
+                            date: prediction.mostLikelyDate,
                             color: .theme.accent
                         )
                         
                         PredictionRow(
                             icon: "clock.fill",
                             label: L10n.Statistics.pessimistic,
-                            date: stats.pessimisticDate,
+                            date: prediction.pessimisticDate,
                             color: .theme.warning
                         )
                     }
@@ -168,7 +165,7 @@ struct StatisticsView: View {
                         
                         Spacer()
                         
-                        ConfidenceBadge(level: stats.confidence)
+                        ConfidenceBadge(level: prediction.confidence)
                     }
                     .padding(.top, Spacing.xs)
                 } else {
@@ -274,30 +271,10 @@ struct StatisticsView: View {
     
     // MARK: - Calculation Methods
     
-    private func calculateStatistics(for practice: Practice) -> PredictionStats {
-        // TODO: Implement proper weighted average calculation
-        // This is a placeholder implementation
-        let dailyAverage = calculateDailyAverage(for: practice)
-        let remaining = Double(practice.remaining)
-        
-        guard dailyAverage > 0 else {
-            return PredictionStats(
-                optimisticDate: nil,
-                mostLikelyDate: nil,
-                pessimisticDate: nil,
-                confidence: .insufficient
-            )
-        }
-        
-        let optimisticDays = remaining / (dailyAverage * 1.25)
-        let mostLikelyDays = remaining / dailyAverage
-        let pessimisticDays = remaining / (dailyAverage * 0.75)
-        
-        return PredictionStats(
-            optimisticDate: Calendar.current.date(byAdding: .day, value: Int(optimisticDays), to: Date()),
-            mostLikelyDate: Calendar.current.date(byAdding: .day, value: Int(mostLikelyDays), to: Date()),
-            pessimisticDate: Calendar.current.date(byAdding: .day, value: Int(pessimisticDays), to: Date()),
-            confidence: determineConfidence(historyCount: practice.history.count)
+    private func predictCompletion(of practice: Practice) -> CompletionPrediction? {
+        PredictionCalculator().predict(
+            remaining: practice.remaining,
+            sessions: practice.history.map { .init(date: $0.practiceDate, repetitions: $0.repetitionAdded) }
         )
     }
     
@@ -379,24 +356,6 @@ struct StatisticsView: View {
         
         return (currentStreak, bestStreak)
     }
-    
-    private func determineConfidence(historyCount: Int) -> ConfidenceLevel {
-        switch historyCount {
-        case 0..<7: return .insufficient
-        case 7..<14: return .low
-        case 14..<30: return .medium
-        default: return .high
-        }
-    }
-}
-
-// MARK: - Supporting Types
-
-struct PredictionStats {
-    let optimisticDate: Date?
-    let mostLikelyDate: Date?
-    let pessimisticDate: Date?
-    let confidence: ConfidenceLevel
 }
 
 // MARK: - ConfidenceLevel Color Extension
