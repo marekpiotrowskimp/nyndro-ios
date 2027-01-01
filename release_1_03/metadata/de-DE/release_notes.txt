@@ -1,0 +1,7 @@
+• Realistischere Abschlussdaten: Tage ohne Praxis fließen jetzt in dein Tempo ein, daher können die vorhergesagten Daten später liegen als bisher
+• Unterbrochene Zählersitzungen gehen nicht mehr verloren: Beim nächsten Öffnen des Zählers kannst du sie fortsetzen oder verwerfen
+• Das Verwerfen einer Sitzung lässt deinen Fortschritt jetzt unverändert
+• Ein Tippen auf eine Erinnerung öffnet die zugehörige Praxis
+• Erinnerungen stimmen immer mit deinen Praktiken überein, auch nach dem Import von Daten
+• Aktuelle und beste Übungsserie werden jetzt richtig berechnet
+• Bearbeite eine Praxis direkt über das Menü, das beim Gedrückthalten erscheint
