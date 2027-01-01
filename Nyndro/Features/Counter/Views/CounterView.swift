@@ -104,7 +104,7 @@ struct CounterView: View {
             }
             
             Button(L10n.Counter.discard, role: .destructive) {
-                dismiss()
+                discardAndExit()
             }
             
             Button(L10n.Common.cancel, role: .cancel) { }
@@ -333,6 +333,14 @@ struct CounterView: View {
         withAnimation(.easeInOut(duration: 0.4)) {
             showingDedication = true
         }
+    }
+    
+    private func discardAndExit() {
+        // Taps update progress immediately, so roll back this session's repetitions
+        practice.subtractRepetitions(sessionCount)
+        sessionCount = 0
+        try? modelContext.save()
+        dismiss()
     }
     
     private func checkMilestone(previousProgress: Int) {
