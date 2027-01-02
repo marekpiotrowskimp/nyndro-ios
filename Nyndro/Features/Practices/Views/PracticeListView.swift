@@ -8,13 +8,20 @@
 import SwiftUI
 import SwiftData
 
+/// Screens of the practices tab. All of them are in the navigation path, so a notification can return to the practice.
+enum PracticeRoute: Hashable {
+    case detail(Practice)
+    case reminders(Practice)
+    case history(Practice)
+}
+
 struct PracticeListView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(filter: #Predicate<Practice> { $0.isActive }, sort: \Practice.order)
     private var practices: [Practice]
     
     @ObservedObject private var navigator = PracticeNavigator.shared
-    @State private var path: [Practice] = []
+    @State private var path: [PracticeRoute] = []
     @State private var practiceToEdit: Practice?
     @State private var showingAddPractice = false
     @State private var practiceToDelete: Practice?
@@ -46,10 +53,17 @@ struct PracticeListView: View {
             .sheet(item: $practiceToEdit) { practice in
                 EditPracticeSheet(practice: practice)
             }
-            .navigationDestination(for: Practice.self) { practice in
-                PracticeDetailView(practice: practice)
-                    // Without its own identity, an open counter would move its session to the other practice
-                    .id(practice.id)
+            .navigationDestination(for: PracticeRoute.self) { route in
+                switch route {
+                case .detail(let practice):
+                    PracticeDetailView(practice: practice)
+                        // Without its own identity, an open counter would move its session to the other practice
+                        .id(practice.id)
+                case .reminders(let practice):
+                    RemindersListView(practice: practice)
+                case .history(let practice):
+                    PracticeHistoryView(practice: practice)
+                }
             }
             .onChange(of: navigator.requestedPracticeID, initial: true) {
                 openRequestedPractice()
@@ -57,7 +71,7 @@ struct PracticeListView: View {
             #if DEBUG
             .onAppear {
                 if ScreenshotMode.isActive, ["detail", "counter"].contains(ScreenshotMode.screen), path.isEmpty {
-                    path = practices.filter { $0.order == ScreenshotMode.featuredPracticeOrder }
+                    path = practices.filter { $0.order == ScreenshotMode.featuredPracticeOrder }.map { .detail($0) }
                 }
             }
             #endif
@@ -80,7 +94,7 @@ struct PracticeListView: View {
         ScrollView {
             LazyVStack(spacing: Spacing.listSpacing) {
                 ForEach(practices) { practice in
-                    NavigationLink(value: practice) {
+                    NavigationLink(value: PracticeRoute.detail(practice)) {
                         PracticeCardView(practice: practice)
                     }
                     .buttonStyle(.plain)
@@ -123,7 +137,7 @@ struct PracticeListView: View {
         guard let practice = practices.first(where: { $0.id == practiceID }) else { return }
         showingAddPractice = false
         practiceToEdit = nil
-        path = [practice]
+        path = [.detail(practice)]
     }
     
     private func deletePractice(_ practice: Practice) {

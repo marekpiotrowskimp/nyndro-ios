@@ -237,6 +237,11 @@
 "import.mode.merge.description" = "Keep existing data and add new items from backup";
 "import.mode.replace" = "Replace all data";
 "import.mode.replace.description" = "Delete all existing data and import from backup";
+"import.result.practices" = "Practices: %lld";
+"import.result.history" = "History entries: %lld";
+"import.result.reminders" = "Reminders: %lld";
+"import.result.settings" = "Settings: updated";
+"import.result.empty" = "No data imported";
 "notification.reminder.body" = "Time for your %@ practice";
 "notification.reminder.body.generic" = "Time for your practice";
 "reminder.title" = "Reminders";
