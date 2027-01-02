@@ -156,6 +156,8 @@ final class LocalizationTests: XCTestCase {
         "import.result.reminders",
         "import.result.settings",
         "import.result.empty",
+        "import.error.format",
+        "import.error.access",
         "settings.about",
         "settings.reset_all_data",
         "settings.reset_warning",
