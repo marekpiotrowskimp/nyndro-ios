@@ -3,5 +3,6 @@
 • Das Verwerfen einer Sitzung lässt deinen Fortschritt jetzt unverändert
 • Ein Tippen auf eine Erinnerung öffnet die zugehörige Praxis
 • Erinnerungen stimmen immer mit deinen Praktiken überein, auch nach dem Import von Daten
+• Das Zusammenführen mit einer Sicherung stellt gelöschte Praktiken wieder her, und Importmeldungen erscheinen auf Deutsch
 • Aktuelle und beste Übungsserie werden jetzt richtig berechnet
 • Bearbeite eine Praxis direkt über das Menü, das beim Gedrückthalten erscheint
