@@ -46,6 +46,11 @@ struct SettingsView: View {
             }
             .navigationTitle(L10n.Tab.settings)
         }
+        .onReceive(PracticeNavigator.shared.$requestedPracticeID) { practiceID in
+            if practiceID != nil {
+                closeExportAndImportWindows()
+            }
+        }
     }
     
     // MARK: - Settings Content
@@ -207,7 +212,7 @@ struct SettingsView: View {
         .alert(L10n.Settings.importError, isPresented: $showingImportError) {
             Button(L10n.Common.done) { }
         } message: {
-            Text(importError ?? "Unknown error")
+            Text(importError ?? "")
         }
         // Import result
         .alert(L10n.Settings.importSuccess, isPresented: $showingImportResult) {
@@ -309,6 +314,15 @@ struct SettingsView: View {
         }
     }
     
+    /// An open window would cover the practice opened from a notification
+    private func closeExportAndImportWindows() {
+        showingExportOptions = false
+        showingExportShare = false
+        showingImportPicker = false
+        showingImportModeSelection = false
+        showingResetConfirmation = false
+    }
+    
     // MARK: - Import Actions
     
     private func handleImportFileSelection(_ result: Result<[URL], Error>) {
@@ -320,7 +334,7 @@ struct SettingsView: View {
             do {
                 // Request access to the file
                 guard url.startAccessingSecurityScopedResource() else {
-                    importError = "Cannot access file"
+                    importError = ImportError.fileAccessDenied.localizedDescription
                     showingImportError = true
                     return
                 }

@@ -242,6 +242,8 @@
 "import.result.reminders" = "Erinnerungen: %lld";
 "import.result.settings" = "Einstellungen: aktualisiert";
 "import.result.empty" = "Keine Daten importiert";
+"import.error.format" = "Diese Datei ist keine gültige Nyndro-Sicherung.";
+"import.error.access" = "Die App hat keinen Zugriff auf diese Datei.";
 "notification.reminder.body" = "Zeit für deine Praxis: %@";
 "notification.reminder.body.generic" = "Zeit für deine Praxis";
 "reminder.title" = "Erinnerungen";

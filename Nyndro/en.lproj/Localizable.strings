@@ -242,6 +242,8 @@
 "import.result.reminders" = "Reminders: %lld";
 "import.result.settings" = "Settings: updated";
 "import.result.empty" = "No data imported";
+"import.error.format" = "This file is not a valid Nyndro backup.";
+"import.error.access" = "The app has no access to this file.";
 "notification.reminder.body" = "Time for your %@ practice";
 "notification.reminder.body.generic" = "Time for your practice";
 "reminder.title" = "Reminders";

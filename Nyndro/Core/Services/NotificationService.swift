@@ -96,7 +96,11 @@ final class NotificationService: ObservableObject {
         guard isAuthorized,
               let reminders = try? remindersToSchedule(in: modelContext) else { return }
         
-        // No suspension points below: a reminder deleted meanwhile must not be scheduled again
+        replacePendingNotifications(with: reminders)
+    }
+    
+    /// Synchronous, so that a reminder deleted meanwhile cannot be scheduled again
+    private func replacePendingNotifications(with reminders: [Reminder]) {
         notificationCenter.removeAllPendingNotificationRequests()
         for reminder in reminders {
             notificationCenter.add(makeRequest(for: reminder)) { error in

@@ -89,6 +89,12 @@ final class ImportServiceTests: XCTestCase {
         XCTAssertEqual(try fetch(Practice.self).filter(\.isActive).count, 0)
     }
     
+    func testInvalidFileLeavesDataUntouched() throws {
+        _ = try addPractice()
+        XCTAssertThrowsError(try ImportService(modelContext: context).importFromJSON(Data("{}".utf8), mode: .replace))
+        XCTAssertEqual(try fetch(Practice.self).map(\.progress), [108])
+    }
+    
     // MARK: - Helpers
     
     private func addPractice() throws -> Practice {

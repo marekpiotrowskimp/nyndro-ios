@@ -89,7 +89,7 @@ final class ImportService: ObservableObject {
             let exportData = try decoder.decode(ExportData.self, from: data)
             return exportData
         } catch {
-            throw ImportError.invalidFormat(error.localizedDescription)
+            throw ImportError.invalidFormat
         }
     }
     
@@ -324,32 +324,16 @@ final class ImportService: ObservableObject {
 
 // MARK: - Import Errors
 
-enum ImportError: LocalizedError, Identifiable {
-    case invalidFormat(String)
-    case practiceImportFailed(String)
-    case historyImportFailed(String)
-    case reminderImportFailed(String)
-    case settingsImportFailed(String)
-    case fileReadFailed(String)
-    
-    var id: String {
-        errorDescription ?? UUID().uuidString
-    }
+enum ImportError: LocalizedError {
+    case invalidFormat
+    case fileAccessDenied
     
     var errorDescription: String? {
         switch self {
-        case .invalidFormat(let details):
-            return "Invalid file format: \(details)"
-        case .practiceImportFailed(let details):
-            return "Failed to import practice: \(details)"
-        case .historyImportFailed(let details):
-            return "Failed to import history: \(details)"
-        case .reminderImportFailed(let details):
-            return "Failed to import reminder: \(details)"
-        case .settingsImportFailed(let details):
-            return "Failed to import settings: \(details)"
-        case .fileReadFailed(let details):
-            return "Failed to read file: \(details)"
+        case .invalidFormat:
+            return String(localized: "import.error.format", defaultValue: "This file is not a valid Nyndro backup.")
+        case .fileAccessDenied:
+            return String(localized: "import.error.access", defaultValue: "The app has no access to this file.")
         }
     }
 }

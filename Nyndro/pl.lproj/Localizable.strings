@@ -242,6 +242,8 @@
 "import.result.reminders" = "Przypomnienia: %lld";
 "import.result.settings" = "Ustawienia: zaktualizowane";
 "import.result.empty" = "Nie zaimportowano żadnych danych";
+"import.error.format" = "Ten plik nie jest prawidłową kopią zapasową Nyndro.";
+"import.error.access" = "Aplikacja nie ma dostępu do tego pliku.";
 "notification.reminder.body" = "Czas na praktykę: %@";
 "notification.reminder.body.generic" = "Czas na praktykę";
 "reminder.title" = "Przypomnienia";
