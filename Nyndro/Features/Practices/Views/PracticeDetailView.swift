@@ -50,15 +50,11 @@ struct PracticeDetailView: View {
                         Label(L10n.Common.edit, systemImage: "pencil")
                     }
                     
-                    NavigationLink {
-                        RemindersListView(practice: practice)
-                    } label: {
+                    NavigationLink(value: PracticeRoute.reminders(practice)) {
                         Label(L10n.Practice.reminders, systemImage: "bell")
                     }
                     
-                    NavigationLink {
-                        PracticeHistoryView(practice: practice)
-                    } label: {
+                    NavigationLink(value: PracticeRoute.history(practice)) {
                         Label(L10n.Practice.editHistory, systemImage: "clock.arrow.circlepath")
                     }
                     
@@ -217,7 +213,7 @@ struct PracticeDetailView: View {
                 
                 Spacer()
                 
-                NavigationLink(destination: PracticeHistoryView(practice: practice)) {
+                NavigationLink(value: PracticeRoute.history(practice)) {
                     Text(L10n.Common.seeAll)
                         .font(Typography.caption)
                         .foregroundColor(Color.theme.accent)

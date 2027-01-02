@@ -237,6 +237,11 @@
 "import.mode.merge.description" = "Zachowaj obecne dane i dodaj nowe z kopii zapasowej";
 "import.mode.replace" = "Zastąp wszystkie dane";
 "import.mode.replace.description" = "Usuń wszystkie obecne dane i zaimportuj z kopii zapasowej";
+"import.result.practices" = "Praktyki: %lld";
+"import.result.history" = "Wpisy historii: %lld";
+"import.result.reminders" = "Przypomnienia: %lld";
+"import.result.settings" = "Ustawienia: zaktualizowane";
+"import.result.empty" = "Nie zaimportowano żadnych danych";
 "notification.reminder.body" = "Czas na praktykę: %@";
 "notification.reminder.body.generic" = "Czas na praktykę";
 "reminder.title" = "Przypomnienia";

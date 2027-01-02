@@ -43,20 +43,22 @@ struct ImportResult {
     let errors: [ImportError]
     
     var summary: String {
-        var parts: [String] = []
+        var lines: [String] = []
         if practicesImported > 0 {
-            parts.append("\(practicesImported) practices")
+            lines.append(String(localized: "import.result.practices", defaultValue: "Practices: \(practicesImported)"))
         }
         if historyEntriesImported > 0 {
-            parts.append("\(historyEntriesImported) history entries")
+            lines.append(String(localized: "import.result.history", defaultValue: "History entries: \(historyEntriesImported)"))
         }
         if remindersImported > 0 {
-            parts.append("\(remindersImported) reminders")
+            lines.append(String(localized: "import.result.reminders", defaultValue: "Reminders: \(remindersImported)"))
         }
         if settingsImported {
-            parts.append("settings")
+            lines.append(String(localized: "import.result.settings", defaultValue: "Settings: updated"))
         }
-        return parts.isEmpty ? "No data imported" : "Imported: " + parts.joined(separator: ", ")
+        return lines.isEmpty
+            ? String(localized: "import.result.empty", defaultValue: "No data imported")
+            : lines.joined(separator: "\n")
     }
 }
 
@@ -189,14 +191,31 @@ final class ImportService: ObservableObject {
         }
     }
     
+    /// Deletes related items one by one, as the cascade is not visible to fetches before saving
+    private func delete(_ practice: Practice) {
+        for entry in Array(practice.history) {
+            modelContext.delete(entry)
+        }
+        for reminder in Array(practice.reminders) {
+            modelContext.delete(reminder)
+        }
+        modelContext.delete(practice)
+    }
+    
     private func importPractice(_ exportable: ExportablePractice, mode: ImportMode) throws -> Practice? {
-        // Check if practice with same name already exists (for merge mode)
         if mode == .merge {
-            let descriptor = FetchDescriptor<Practice>()
-            let existingPractices = try modelContext.fetch(descriptor)
-            if existingPractices.contains(where: { $0.name == exportable.name }) {
-                // Skip existing practice in merge mode
+            let existingPractices = try modelContext.fetch(FetchDescriptor<Practice>())
+            let hasSameID: (Practice) -> Bool = { $0.id.uuidString == exportable.id }
+            
+            // Practices visible in the app stay as they are
+            if existingPractices.contains(where: { $0.isActive && ($0.name == exportable.name || hasSameID($0)) }) {
                 return nil
+            }
+            
+            // A deleted practice is only hidden, so the backup has to take its place
+            if let hidden = existingPractices.first(where: hasSameID) {
+                guard exportable.isActive else { return nil }
+                delete(hidden)
             }
         }
         
