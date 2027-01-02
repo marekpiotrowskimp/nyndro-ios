@@ -3,5 +3,6 @@
 • Discarding a session now leaves your progress unchanged
 • Tapping a reminder opens its practice
 • Reminders stay in step with your practices, also after importing data
+• Merging a backup now restores practices you deleted, and import messages appear in your language
 • Corrected current and best practice streaks
 • Edit a practice straight from the menu shown when you touch and hold it

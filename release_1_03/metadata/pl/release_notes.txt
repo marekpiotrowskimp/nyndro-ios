@@ -3,5 +3,6 @@
 • Odrzucenie sesji nie zmienia już postępu praktyki
 • Stuknięcie w przypomnienie otwiera jego praktykę
 • Przypomnienia są zawsze zgodne z praktykami, także po imporcie danych
+• Połączenie z kopią zapasową przywraca usunięte praktyki, a komunikaty importu są po polsku
 • Poprawione obliczanie bieżącej i najlepszej serii dni praktyki
 • Edycja praktyki prosto z menu po jej przytrzymaniu
